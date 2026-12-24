@@ -11,10 +11,9 @@ from oldman.conf import settings
 from oldman.i18n import gettext_lazy as _
 from oldman.web import router
 from oldman.web.auth import login_required
-from oldman.web.request import Request
-from oldman.web.response import json_response
 from oldman.web.security import fingerprint_required
 from oldman.web.template import render_template
+from oldman_server import Request, json
 
 from . import EXAMPLE_SECTIONS
 
@@ -53,7 +52,7 @@ async def example_security_fingerprint_page(request: Request):
 async def example_security_fingerprint_probe(request: Request):
     """Reached only by a request whose fingerprint decrypted, was fresh, and passed the limiter."""
     decision = request.ctx.fingerprint_decision
-    return json_response(
+    return json(
         {
             "error_code": 0,
             "message": str(_("Fingerprint accepted")),

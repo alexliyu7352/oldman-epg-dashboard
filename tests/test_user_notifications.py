@@ -33,10 +33,11 @@ bootstrap_service("web", config_file=sys.argv[1])
 from apps.examples.session import DashboardSessionData
 from config.settings import settings
 from oldman.web.authentication import RequestUser
+from oldman.web.template import app_template_environment
 from services.web import WebService
 
 app = WebService(settings.core.app_name).create_app()
-environment = app.ext.environment
+environment = app_template_environment(app)
 session = DashboardSessionData(
     user_id=7,
     username="staff",

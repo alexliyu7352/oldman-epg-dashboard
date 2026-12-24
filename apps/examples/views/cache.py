@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from oldman.cache import cache_response
 from oldman.i18n import gettext_lazy as _
-from oldman.web import NotFound, router
+from oldman.web import router
 from oldman.web.api import ApiErrorCode, ReplaceHtmlAction, form_error_response, form_response
 from oldman.web.auth import login_required
-from oldman.web.request import Request
 from oldman.web.response import replace_html_response
 from oldman.web.security.csrf import add_csrf_token, csrf_protect
 from oldman.web.template import render_fragment, render_template
+from oldman_server import NotFound, Request
 
 from apps.examples import model_cache
 from apps.examples.cache_example import CACHE_TTL, calculate_project_statistics, clear_project_statistics, read_project_statistics

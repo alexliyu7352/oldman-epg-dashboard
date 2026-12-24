@@ -220,7 +220,7 @@ class ProjectEndpointPermissionTests(unittest.IsolatedAsyncioTestCase):
         import inspect
 
         from oldman.web.authentication import RequestUser
-        from oldman.web.exceptions import Forbidden
+        from oldman_server import Forbidden
 
         from apps.examples.views import tables as views
 
@@ -257,6 +257,7 @@ class RealtimeTableReadTests(unittest.IsolatedAsyncioTestCase):
     async def test_replay_is_bounded_complete_and_does_not_insert_samples(self) -> None:
         from sqlalchemy import func, select
         from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+
         from apps.examples import services
         from apps.examples.models import ExampleServer, ExampleServerMetric
 

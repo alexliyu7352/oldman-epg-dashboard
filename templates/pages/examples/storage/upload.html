@@ -1,5 +1,4 @@
 {% extends "pages/examples/base.html" %}
-{% from "pages/examples/storage/_asset_form.html" import asset_form %}
 
 {% block example_content %}
 <div class="grid grid-cols-1 gap-4 xl:grid-cols-12">
@@ -7,7 +6,7 @@
     <div class="om-card-header"><h2 class="om-card-title mb-0">{{ _("Real ModelForm upload") }}</h2></div>
     <div class="om-card-body">
       <p class="text-default-500">{{ _("The document and preview are stored independently. The database receives only the logical names returned by Storage.") }}</p>
-      {{ asset_form(form, "/examples/storage/assets/create", _("Upload asset")) }}
+      {{ form.render(action="/examples/storage/assets/create", form_mode="json", validate=True, submit_label=_("Upload asset")) }}
     </div>
   </section>
 

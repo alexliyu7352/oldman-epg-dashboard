@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from oldman.web import NotFound, router
+from oldman.web import router
 from oldman.web.auth import login_required
-from oldman.web.request import Request
 from oldman.web.response import replace_html_response
 from oldman.web.security.csrf import add_csrf_token, csrf_protect
 from oldman.web.template import render_fragment, render_template
+from oldman_server import NotFound, Request
 
 from apps.examples.apps import app as examples_app
 from apps.examples.http_example import OPERATION_PATHS, REQUEST_TIMEOUT, run_http_example

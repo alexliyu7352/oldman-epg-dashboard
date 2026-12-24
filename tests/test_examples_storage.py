@@ -7,14 +7,14 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from sanic.request import File
+from oldman_server.request import File
 
 from apps.examples.models import ExampleAsset
 from oldman.storage import InMemoryStorage
 
 
 def uploaded_file(name: str, body: bytes = b"content", content_type: str = "application/octet-stream") -> File:
-    """构造 Sanic 已缓存到内存的上传文件。"""
+    """构造服务器已缓存到内存的上传文件。"""
     return File(type=content_type, body=body, name=name)
 
 

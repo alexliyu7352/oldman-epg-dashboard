@@ -65,7 +65,7 @@ class ProjectDoesNotCopyTheFrameworkTest(unittest.TestCase):
         # 视图不直接摸模板环境；服务的 init() 才是安装 loader 和全局变量的地方。
         raw_environment = [
             item.describe(root=ROOT)
-            for item in forbidden_attributes(ROOT / "apps", attributes=("app.ext.environment",))
+            for item in forbidden_attributes(ROOT / "apps", attributes=("app.ctx.template_environment",))
         ]
 
         self.assertEqual([], private_imports)

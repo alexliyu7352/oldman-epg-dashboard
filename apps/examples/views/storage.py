@@ -5,15 +5,14 @@ from __future__ import annotations
 from oldman.db import db_manager
 from oldman.i18n import gettext_lazy as _
 from oldman.storage import storages
-from oldman.web import NotFound, router
+from oldman.web import router
 from oldman.web.api import FeedbackAction, ReplaceHtmlAction, feedback_response, form_response, form_saved_response
 from oldman.web.auth import login_required
 from oldman.web.components.forms import TailwindForm
-from oldman.web.request import Request
-from oldman.web.response import json_response
 from oldman.web.security.csrf import add_csrf_token, csrf_protect
 from oldman.web.shortcuts import get_object_or_404
 from oldman.web.template import render_fragment, render_template
+from oldman_server import NotFound, Request, json
 
 from apps.examples import services
 from apps.examples.forms import AssetRollbackForm, ExampleAssetForm
@@ -58,7 +57,7 @@ async def example_asset_create(request: Request):
     async with db_manager.get_session() as session:
         form = ExampleAssetForm.from_request(request, session=session)
         if not await form.validate():
-            return json_response(form.to_api_response().to_dict())
+            return json(form.to_api_response().to_dict())
         asset = await form.save(commit=True, session=session)
         asset_id = int(asset.id)
     return form_saved_response(_("Asset uploaded."), url=f"/examples/storage/lifecycle?asset={asset_id}")
@@ -73,7 +72,7 @@ async def example_asset_update(request: Request, asset_id: int):
         asset = await get_object_or_404(session, ExampleAsset, asset_id, message="Example asset was not found")
         form = ExampleAssetForm.from_request(request, instance=asset, session=session)
         if not await form.validate():
-            return json_response(form.to_api_response().to_dict())
+            return json(form.to_api_response().to_dict())
         await form.save(commit=True, session=session)
     return form_saved_response(_("Asset saved."), url=f"/examples/storage/lifecycle?asset={asset_id}")
 
@@ -113,7 +112,7 @@ async def example_asset_rollback(request: Request, asset_id: int):
             asset = await get_object_or_404(session, ExampleAsset, asset_id, message="Example asset was not found")
             form = AssetRollbackForm.from_request(request, instance=asset, session=session, prefix="rollback")
             if not await form.validate():
-                return json_response(form.to_api_response().to_dict())
+                return json(form.to_api_response().to_dict())
             saved = await form.save(commit=True, session=session)
             candidate = str(saved.preview_path or "")
             raise _ExpectedRollback

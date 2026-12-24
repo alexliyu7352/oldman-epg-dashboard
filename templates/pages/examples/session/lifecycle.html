@@ -16,7 +16,7 @@
     <section class="om-card">
       <div class="om-card-header"><h2 class="om-card-title mb-0">{{ _("Storage boundary") }}</h2></div>
       <div class="om-card-body space-y-3 text-default-500">
-        <p>{{ _("The signed cookie contains only the Session ID. Strongly typed identity data lives in Redis and works across Sanic workers.") }}</p>
+        <p>{{ _("The signed cookie contains only the Session ID. Strongly typed identity data lives in Redis and works across server workers.") }}</p>
         <p>{{ _("Configured lifetime: %(seconds)s seconds", seconds=session_expiry) }}</p>
         <p>{{ _("The raw Session ID is intentionally not rendered into the page.") }}</p>
       </div>

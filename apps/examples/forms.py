@@ -10,9 +10,13 @@ from oldman.web.components.forms import (
     AjaxAutocompleteField,
     AjaxSelectField,
     AjaxSelectMultipleField,
+    BooleanField,
     CheckboxWidget,
     ColorPickerField,
+    DateField,
+    DateTimeLocalField,
     DateTimePickerWidget,
+    DecimalField,
     FieldGroup,
     FieldLayout,
     FileExtension,
@@ -20,36 +24,30 @@ from oldman.web.components.forms import (
     FormLayout,
     FormStep,
     InputSpinnerWidget,
+    IntegerField,
     JSONListField,
     ModelChoice,
     ModelChoiceField,
+    RadioField,
     RichTextField,
     Row,
+    SelectField,
+    SelectMultipleField,
     SlugField,
+    StringField,
     SwitchWidget,
     TagsField,
     TagsSelectWidget,
     TailwindForm,
     TailwindModelForm,
     TailwindTableFilterForm,
-    UploadField,
-)
-from sqlalchemy import select
-from wtforms import (
-    BooleanField,
-    DateField,
-    DateTimeLocalField,
-    DecimalField,
-    IntegerField,
-    RadioField,
-    SelectField,
-    SelectMultipleField,
-    StringField,
     TextAreaField,
     TimeField,
+    UploadField,
     ValidationError,
 )
-from wtforms.validators import URL, DataRequired, InputRequired, Length, NumberRange, Optional, Regexp
+from oldman.web.components.forms.validators import URL, DataRequired, InputRequired, Length, NumberRange, Optional, Regexp
+from sqlalchemy import select
 
 from .models import ExampleAsset, ExampleLogo, ExampleProject, ExampleStreamProfile, ExampleTeam
 
@@ -200,7 +198,7 @@ class BasicFieldsForm(TailwindForm):
 
 
 class ChoiceFieldsForm(TailwindForm):
-    """Native WTForms single and multiple choice controls."""
+    """Native single and multiple choice controls."""
 
     status = SelectField(
         _("Status"),
@@ -464,12 +462,14 @@ class ExampleAssetForm(TailwindModelForm):
     document_path = UploadField(
         _("Document"),
         validators=[FileSize(1024 * 1024), FileExtension(("txt", "pdf"))],
-        render_kw={"class": "hidden", "data-om-upload-input": True, "accept": ".txt,.pdf"},
+        prompt=_("Drop the required document here or click to choose."),
+        hint=_("TXT or PDF up to 1 MiB."),
     )
     preview_path = UploadField(
         _("Preview image"),
         validators=[FileSize(512 * 1024), FileExtension(("png", "jpg", "jpeg", "webp"))],
-        render_kw={"class": "hidden", "data-om-upload-input": True, "accept": "image/png,image/jpeg,image/webp"},
+        prompt=_("Drop an optional image preview here or click to choose."),
+        hint=_("PNG, JPG or WebP up to 512 KiB."),
     )
     description = TextAreaField(_("Description"), validators=[Optional(), Length(max=500)])
 
@@ -485,7 +485,8 @@ class AssetRollbackForm(TailwindModelForm):
     preview_path = UploadField(
         _("Temporary preview image"),
         validators=[DataRequired(), FileSize(512 * 1024), FileExtension(("png", "jpg", "jpeg", "webp"))],
-        render_kw={"class": "hidden", "data-om-upload-input": True, "accept": "image/png,image/jpeg,image/webp"},
+        prompt=_("Choose a temporary replacement; the database transaction will be rolled back."),
+        hint=_("PNG, JPG or WebP up to 512 KiB."),
     )
 
     class Meta(TailwindModelForm.Meta):

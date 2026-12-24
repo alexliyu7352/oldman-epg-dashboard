@@ -6,14 +6,14 @@ import asyncio
 
 from oldman.db import db_manager
 from oldman.i18n import gettext_lazy as _
-from oldman.web import BadRequest, router
+from oldman.web import router
 from oldman.web.api import ApiErrorCode, DefaultApiResponse, FeedbackAction
 from oldman.web.auth import login_required
-from oldman.web.request import Request
 from oldman.web.response import api_response
 from oldman.web.security.csrf import add_csrf_token, csrf_protect
 from oldman.web.sse import SSEPublisher, SSEQueueMode, SSEStream, sse
 from oldman.web.template import render_template
+from oldman_server import BadRequest, Request
 
 from apps.examples import services
 from apps.examples.chart_views import (

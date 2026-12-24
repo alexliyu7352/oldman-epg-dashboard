@@ -9,11 +9,11 @@ from oldman.web import router
 from oldman.web.api import DefaultApiResponse
 from oldman.web.auth import authenticated_by, login_required, session_profile, staff_required
 from oldman.web.authentication import API_KEY_HEADER, API_KEY_METHOD, JWT_METHOD
-from oldman.web.request import Request
 from oldman.web.response import api_response
 from oldman.web.security.csrf import add_csrf_token, csrf_protect
 from oldman.web.session import Session
 from oldman.web.template import render_template
+from oldman_server import Request
 from sqlalchemy import select
 
 from apps.examples.models import ExampleTeam

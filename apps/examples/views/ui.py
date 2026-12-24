@@ -6,8 +6,8 @@ from datetime import UTC, datetime, timedelta
 
 from oldman.web import router
 from oldman.web.auth import login_required
-from oldman.web.request import Request
 from oldman.web.template import render_template
+from oldman_server import Request
 
 from . import EXAMPLE_SECTIONS, _render_example
 

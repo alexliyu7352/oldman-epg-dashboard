@@ -1,4 +1,4 @@
-"""Sanic Web 应用工厂测试。"""
+"""Web application factory tests."""
 
 import asyncio
 import json
@@ -21,8 +21,8 @@ from apps.epg_admin.forms import (
 )
 from apps.epg_admin.tables import ChannelsEpgTable
 from config.settings import settings
-from sanic import Sanic
-from sanic.exceptions import SanicException
+from oldman_server import OldmanServer
+from oldman_server.exceptions import OldmanServerException
 from services.web import (
     WebService,
     install_dashboard_templates,
@@ -40,6 +40,7 @@ from oldman.web.components.selects import select_registry
 from oldman.web.components.tables import TableResult
 from oldman.web.package_data import package_template_dir
 from oldman.web.security import WebSecurityPurpose, configured_web_security_key
+from oldman.web.template import app_template_environment
 
 SELECT_BINDING_SECRET = configured_web_security_key(
     WebSecurityPurpose.SELECT_BINDING
@@ -62,7 +63,7 @@ async def _page_must_not_render():
 class WebAppTest(unittest.TestCase):
     """验证应用工厂可以正确组装当前 Web 页面。"""
 
-    app: Sanic
+    app: OldmanServer
 
     @classmethod
     def setUpClass(cls) -> None:
@@ -70,7 +71,7 @@ class WebAppTest(unittest.TestCase):
         cls.app = create_test_app()
 
     def test_create_app_uses_project_name(self) -> None:
-        """Sanic 应用应该使用项目配置中的应用名。"""
+        """服务器应用应该使用项目配置中的应用名。"""
         self.assertEqual(self.app.name, "oldman")
         self.assertFalse(hasattr(self.app.ctx, "settings"))
 
@@ -78,7 +79,7 @@ class WebAppTest(unittest.TestCase):
         """关闭 i18n 后仍使用真实 Demo 接线渲染参数化摘要，包括空表。"""
         from oldman.i18n.translations import current_translations
 
-        environment = self.app.ext.environment
+        environment = app_template_environment(self.app)
         token = current_translations.set(None)
         try:
             # 初始化 helper 会同时修改共享模板变量和资源注册表，失败时也要恢复。
@@ -130,13 +131,13 @@ class WebAppTest(unittest.TestCase):
         self.assertIn("development service", commands["dev"][1])
 
     def test_dashboard_route_is_registered(self) -> None:
-        """根仪表盘路由应该被注册到 Sanic 路由表。"""
+        """根仪表盘路由应该被注册到服务器路由表。"""
         route_names = set(self.app.router.name_index)
         self.assertIn(f"{self.app.name}.dashboard", route_names)
         self.assertIn(f"{self.app.name}.dashboard_analytics", route_names)
 
     def test_static_route_is_registered(self) -> None:
-        """静态资源路由应该被注册到 Sanic 路由表。"""
+        """静态资源路由应该被注册到服务器路由表。"""
         self.assertIn(f"{self.app.name}.static", self.app.router.name_index)
 
     def test_dashboard_template_uses_real_business_content(self) -> None:
@@ -280,7 +281,10 @@ class WebAppTest(unittest.TestCase):
         self.assertIn("filter_form.render", catalog_feeds_index)
         self.assertIn("table.render_shell", catalog_feeds_index)
         self.assertIn("form.render", catalog_feeds_form)
-        self.assertIn('data-om-component="upload"', catalog_feeds_form)
+        # The preview-only drop zone comes from the framework's macro; its input has no name, so nothing is sent.
+        self.assertIn('import upload_dropzone', catalog_feeds_form)
+        self.assertIn("upload_dropzone(", catalog_feeds_form)
+        self.assertNotIn('name="', catalog_feeds_form.split("{% set logo_input %}", 1)[1].split("{% endset %}", 1)[0])
         self.assertIn("does not update CatalogLogoAsset", catalog_feeds_form)
         self.assertIn("filter_form.render", upstream_records_index)
         self.assertIn("table.render_shell", upstream_records_index)
@@ -411,7 +415,7 @@ class WebAppTest(unittest.TestCase):
         self.assertIn('"notification-detail-modal"', notifications_index)
         self.assertIn('managed=false', notifications_index)
         self.assertIn('data-notifications-clear-selected', notifications_index)
-        self.assertIn("topbar_dashboard_notifications", self.app.ext.environment.globals)
+        self.assertIn("topbar_dashboard_notifications", app_template_environment(self.app).globals)
         self.assertIn("topbar_dashboard_notifications()", topbar_source)
         self.assertIn('href="/notifications"', topbar_source)
         self.assertIn("/notifications", sidebar_source)
@@ -438,15 +442,15 @@ class WebAppTest(unittest.TestCase):
 
         def render(user: RequestUser) -> str:
             request = SimpleNamespace(ctx=SimpleNamespace(user=user))
-            return asyncio.run(self.app.ext.environment.get_template("partials/topbar.html").render_async(request=request))
+            return asyncio.run(app_template_environment(self.app).get_template("partials/topbar.html").render_async(request=request))
 
-        original = self.app.ext.environment.globals["topbar_dashboard_notifications"]
-        self.app.ext.environment.globals["topbar_dashboard_notifications"] = fake_notifications
+        original = app_template_environment(self.app).globals["topbar_dashboard_notifications"]
+        app_template_environment(self.app).globals["topbar_dashboard_notifications"] = fake_notifications
         try:
             html = render(RequestUser(id=1, username="tester", display_name="Tester", is_staff=True))
             member = render(RequestUser(id=2, username="member"))
         finally:
-            self.app.ext.environment.globals["topbar_dashboard_notifications"] = original
+            app_template_environment(self.app).globals["topbar_dashboard_notifications"] = original
 
         # Every signed-in account uses the EPG pages, so an account without staff sees the activity too.
         for page in (html, member):
@@ -478,7 +482,7 @@ class WebAppTest(unittest.TestCase):
 
     def test_user_session_password_form_can_target_session_endpoint(self) -> None:
         """Dashboard 与 Admin 必须渲染同一个框架密码表单片段。"""
-        template = self.app.ext.environment.get_template(
+        template = app_template_environment(self.app).get_template(
             "oldman/auth/partials/password_form.html"
         )
         form = UserPasswordForm(request=SimpleNamespace(app=self.app), csrf_token="csrf-token")
@@ -748,7 +752,7 @@ class WebAppTest(unittest.TestCase):
         self.assertIn("/channels-epg/1/edit", html)
 
     def test_epg_admin_routes_are_registered(self) -> None:
-        """频道和节目单后台 CRUD 路由应该注册到 Sanic;用户与角色管理是框架的流程,这里只确认它们装上了。"""
+        """频道和节目单后台 CRUD 路由应该注册到服务器;用户与角色管理是框架的流程,这里只确认它们装上了。"""
         route_names = set(self.app.router.name_index)
 
         for name in (
@@ -859,7 +863,7 @@ class WebAppTest(unittest.TestCase):
 
     def render_sidebar(self, user: RequestUser) -> str:
         request = SimpleNamespace(app=self.app, path="/dashboard", ctx=SimpleNamespace(user=user))
-        template = self.app.ext.environment.get_template("partials/sidebar.html")
+        template = app_template_environment(self.app).get_template("partials/sidebar.html")
         return asyncio.run(template.render_async(request=request, active_section="dashboard", active_page="dashboard"))
 
     def test_the_menu_lists_every_page_and_keeps_the_admin_for_staff(self) -> None:
@@ -913,11 +917,11 @@ class WebServiceStartupChecksTest(unittest.TestCase):
                 service.prepare_server(cast(Any, app))
 
 
-def create_test_app() -> Sanic:
+def create_test_app() -> OldmanServer:
     """创建独立的 WebService 应用，供路由测试使用。"""
     try:
-        Sanic.unregister_app(Sanic.get_app(settings.core.app_name))
-    except SanicException:
+        OldmanServer.unregister_app(OldmanServer.get_app(settings.core.app_name))
+    except OldmanServerException:
         pass
 
     return WebService(settings.core.app_name).create_app()

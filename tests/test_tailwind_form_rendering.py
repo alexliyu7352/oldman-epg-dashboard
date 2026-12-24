@@ -6,9 +6,7 @@ import asyncio
 import unittest
 from pathlib import Path
 
-from wtforms import StringField
-
-from oldman.web.components.forms import TailwindForm, TailwindTableFilterForm
+from oldman.web.components.forms import StringField, TailwindForm, TailwindTableFilterForm
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 

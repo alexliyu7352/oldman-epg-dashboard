@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-07 10:41-0700\n"
+"POT-Creation-Date: 2026-10-24 20:39-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -40,7 +40,7 @@ msgstr ""
 msgid "Service communication"
 msgstr ""
 
-#: apps/dashboard/apps.py:11 apps/examples/forms.py:373
+#: apps/dashboard/apps.py:11 apps/examples/forms.py:371
 #: templates/pages/dashboard.html:4 templates/pages/dashboard.html:8
 #: templates/pages/examples/notifications/generator.html:58
 #: templates/partials/sidebar.html:17 templates/partials/topbar.html:21
@@ -69,8 +69,8 @@ msgid "Total Feeds"
 msgstr ""
 
 #: apps/dashboard/chart_views.py:117 apps/epg_admin/views.py:108
-#: apps/examples/chart_views.py:535 apps/examples/forms.py:72
-#: apps/examples/forms.py:212
+#: apps/examples/chart_views.py:535 apps/examples/forms.py:70
+#: apps/examples/forms.py:210
 msgid "Low"
 msgstr ""
 
@@ -79,8 +79,8 @@ msgid "Medium"
 msgstr ""
 
 #: apps/dashboard/chart_views.py:117 apps/epg_admin/views.py:108
-#: apps/examples/chart_views.py:534 apps/examples/forms.py:74
-#: apps/examples/forms.py:212
+#: apps/examples/chart_views.py:534 apps/examples/forms.py:72
+#: apps/examples/forms.py:210
 msgid "High"
 msgstr ""
 
@@ -101,7 +101,7 @@ msgstr ""
 msgid "EPG Management"
 msgstr ""
 
-#: apps/epg_admin/charts.py:15 oldman/web/auth/forms.py:106
+#: apps/epg_admin/charts.py:15 oldman/web/auth/forms.py:110
 #: oldman/web/templates/oldman/messages/notifications/center_content.html:15
 #: templates/pages/dashboard.html:10
 #: templates/pages/dashboard_analytics.html:10
@@ -126,216 +126,216 @@ msgstr ""
 msgid "Metric"
 msgstr ""
 
-#: apps/epg_admin/forms.py:27 apps/epg_admin/forms.py:94
-#: apps/epg_admin/forms.py:177 apps/epg_admin/forms.py:353
-#: apps/epg_admin/forms.py:414 apps/epg_admin/forms.py:447
-#: apps/epg_admin/forms.py:487 apps/epg_admin/forms.py:522
-#: apps/epg_admin/forms.py:567 apps/examples/forms.py:89
-#: oldman/web/auth/forms.py:144
+#: apps/epg_admin/forms.py:34 apps/epg_admin/forms.py:101
+#: apps/epg_admin/forms.py:184 apps/epg_admin/forms.py:360
+#: apps/epg_admin/forms.py:421 apps/epg_admin/forms.py:454
+#: apps/epg_admin/forms.py:494 apps/epg_admin/forms.py:529
+#: apps/epg_admin/forms.py:574 apps/examples/forms.py:87
+#: oldman/web/auth/forms.py:148
 #: oldman/web/templates/oldman/tables/default/toolbar.html:7
 msgid "Search"
 msgstr ""
 
-#: apps/epg_admin/forms.py:27
+#: apps/epg_admin/forms.py:34
 msgid "Search name, URL, country"
 msgstr ""
 
-#: apps/epg_admin/forms.py:37 apps/epg_admin/forms.py:211
+#: apps/epg_admin/forms.py:44 apps/epg_admin/forms.py:218
 #: apps/epg_admin/tables.py:60 apps/epg_admin/tables.py:187
-#: apps/examples/forms.py:125 apps/examples/forms.py:194
-#: oldman/apps/roles/forms.py:54 oldman/apps/roles/management.py:113
+#: apps/examples/forms.py:123 apps/examples/forms.py:192
+#: oldman/apps/roles/forms.py:53 oldman/apps/roles/management.py:113
 #: templates/pages/examples/forms/page.html:80
 msgid "Name"
 msgstr ""
 
-#: apps/epg_admin/forms.py:38 apps/epg_admin/forms.py:421
-#: apps/epg_admin/forms.py:640 apps/epg_admin/tables.py:62
+#: apps/epg_admin/forms.py:45 apps/epg_admin/forms.py:428
+#: apps/epg_admin/forms.py:647 apps/epg_admin/tables.py:62
 #: apps/epg_admin/tables.py:193 apps/epg_admin/tables.py:451
-#: apps/examples/forms.py:544 apps/examples/forms.py:620
+#: apps/examples/forms.py:545 apps/examples/forms.py:621
 msgid "Country"
 msgstr ""
 
-#: apps/epg_admin/forms.py:39 apps/epg_admin/tables.py:61
-#: apps/examples/forms.py:508
+#: apps/epg_admin/forms.py:46 apps/epg_admin/tables.py:61
+#: apps/examples/forms.py:509
 msgid "Source URL"
 msgstr ""
 
-#: apps/epg_admin/forms.py:40
+#: apps/epg_admin/forms.py:47
 #: templates/pages/examples/notifications/generator.html:63
 msgid "Icon"
 msgstr ""
 
-#: apps/epg_admin/forms.py:41 apps/epg_admin/tables.py:63
+#: apps/epg_admin/forms.py:48 apps/epg_admin/tables.py:63
 msgid "Hits"
 msgstr ""
 
-#: apps/epg_admin/forms.py:42 apps/epg_admin/forms.py:255
+#: apps/epg_admin/forms.py:49 apps/epg_admin/forms.py:262
 #: apps/epg_admin/tables.py:64 apps/epg_admin/tables.py:197
 msgid "Last Date"
 msgstr ""
 
-#: apps/epg_admin/forms.py:43 apps/epg_admin/forms.py:635
+#: apps/epg_admin/forms.py:50 apps/epg_admin/forms.py:642
 msgid "TVG ID"
 msgstr ""
 
-#: apps/epg_admin/forms.py:44
+#: apps/epg_admin/forms.py:51
 msgid "TVG Source"
 msgstr ""
 
-#: apps/epg_admin/forms.py:45
+#: apps/epg_admin/forms.py:52
 msgid "TVG Confidence"
 msgstr ""
 
-#: apps/epg_admin/forms.py:46
+#: apps/epg_admin/forms.py:53
 msgid "Lock TVG ID"
 msgstr ""
 
-#: apps/epg_admin/forms.py:47
+#: apps/epg_admin/forms.py:54
 msgid "TVG Reason"
 msgstr ""
 
-#: apps/epg_admin/forms.py:48 apps/epg_admin/forms.py:137
-#: apps/epg_admin/forms.py:254 apps/epg_admin/forms.py:648
-#: apps/epg_admin/tables.py:119 apps/examples/forms.py:130
-#: apps/examples/forms.py:474 oldman/apps/roles/forms.py:59
+#: apps/epg_admin/forms.py:55 apps/epg_admin/forms.py:144
+#: apps/epg_admin/forms.py:261 apps/epg_admin/forms.py:655
+#: apps/epg_admin/tables.py:119 apps/examples/forms.py:128
+#: apps/examples/forms.py:474 oldman/apps/roles/forms.py:58
 #: oldman/apps/roles/management.py:114
 #: templates/partials/examples/tables/static_project_table.html:15
 msgid "Description"
 msgstr ""
 
-#: apps/epg_admin/forms.py:94
+#: apps/epg_admin/forms.py:101
 msgid "Search title or description"
 msgstr ""
 
-#: apps/epg_admin/forms.py:95 apps/epg_admin/forms.py:116
+#: apps/epg_admin/forms.py:102 apps/epg_admin/forms.py:123
 #: apps/epg_admin/tables.py:117 apps/epg_admin/tables.py:921
 msgid "Channel"
 msgstr ""
 
-#: apps/epg_admin/forms.py:96
+#: apps/epg_admin/forms.py:103
 msgid "Date From"
 msgstr ""
 
-#: apps/epg_admin/forms.py:97
+#: apps/epg_admin/forms.py:104
 msgid "Date To"
 msgstr ""
 
-#: apps/epg_admin/forms.py:109
+#: apps/epg_admin/forms.py:116
 msgid "All channels"
 msgstr ""
 
-#: apps/epg_admin/forms.py:124
+#: apps/epg_admin/forms.py:131
 msgid "Channel Lookup"
 msgstr ""
 
-#: apps/epg_admin/forms.py:130 apps/epg_admin/tables.py:116
+#: apps/epg_admin/forms.py:137 apps/epg_admin/tables.py:116
 #: apps/epg_admin/tables.py:1062
 #: templates/pages/examples/cache/_model_result.html:18
 #: templates/pages/examples/notifications/generator.html:47
 msgid "Title"
 msgstr ""
 
-#: apps/epg_admin/forms.py:132 apps/epg_admin/tables.py:118
+#: apps/epg_admin/forms.py:139 apps/epg_admin/tables.py:118
 msgid "Start Time"
 msgstr ""
 
-#: apps/epg_admin/forms.py:177
+#: apps/epg_admin/forms.py:184
 msgid "Search names or logo"
 msgstr ""
 
-#: apps/epg_admin/forms.py:179 apps/epg_admin/forms.py:180
-#: apps/epg_admin/forms.py:232 apps/epg_admin/tables.py:191
+#: apps/epg_admin/forms.py:186 apps/epg_admin/forms.py:187
+#: apps/epg_admin/forms.py:239 apps/epg_admin/tables.py:191
 #: apps/epg_admin/tables.py:260
 msgid "Published"
 msgstr ""
 
-#: apps/epg_admin/forms.py:180 apps/epg_admin/forms.py:356
-#: apps/epg_admin/forms.py:417 apps/epg_admin/forms.py:452
+#: apps/epg_admin/forms.py:187 apps/epg_admin/forms.py:363
+#: apps/epg_admin/forms.py:424 apps/epg_admin/forms.py:459
 msgid "All status"
 msgstr ""
 
-#: apps/epg_admin/forms.py:180 apps/epg_admin/tables.py:261
+#: apps/epg_admin/forms.py:187 apps/epg_admin/tables.py:261
 msgid "Draft"
 msgstr ""
 
-#: apps/epg_admin/forms.py:184 apps/epg_admin/forms.py:245
-#: apps/epg_admin/forms.py:341
+#: apps/epg_admin/forms.py:191 apps/epg_admin/forms.py:252
+#: apps/epg_admin/forms.py:348
 msgid "Country ID"
 msgstr ""
 
-#: apps/epg_admin/forms.py:189 apps/epg_admin/forms.py:250
-#: apps/epg_admin/forms.py:342
+#: apps/epg_admin/forms.py:196 apps/epg_admin/forms.py:257
+#: apps/epg_admin/forms.py:349
 msgid "Language ID"
 msgstr ""
 
-#: apps/epg_admin/forms.py:194 apps/epg_admin/forms.py:218
+#: apps/epg_admin/forms.py:201 apps/epg_admin/forms.py:225
 #: apps/epg_admin/tables.py:192
 msgid "Bound EPG"
 msgstr ""
 
-#: apps/epg_admin/forms.py:195
+#: apps/epg_admin/forms.py:202
 msgid "All bindings"
 msgstr ""
 
-#: apps/epg_admin/forms.py:195
+#: apps/epg_admin/forms.py:202
 msgid "Bound"
 msgstr ""
 
-#: apps/epg_admin/forms.py:195 apps/epg_admin/tables.py:267
+#: apps/epg_admin/forms.py:202 apps/epg_admin/tables.py:267
 #: apps/epg_admin/tables.py:713 apps/epg_admin/tables.py:970
 #: apps/epg_admin/tables.py:985 apps/epg_admin/tables.py:1000
 msgid "Unbound"
 msgstr ""
 
-#: apps/epg_admin/forms.py:212
+#: apps/epg_admin/forms.py:219
 msgid "Chinese Name"
 msgstr ""
 
-#: apps/epg_admin/forms.py:213
+#: apps/epg_admin/forms.py:220
 msgid "Traditional Chinese Name"
 msgstr ""
 
-#: apps/epg_admin/forms.py:214
+#: apps/epg_admin/forms.py:221
 msgid "Spanish Name"
 msgstr ""
 
-#: apps/epg_admin/forms.py:215 apps/epg_admin/forms.py:424
+#: apps/epg_admin/forms.py:222 apps/epg_admin/forms.py:431
 #: apps/epg_admin/tables.py:449 apps/epg_admin/tables.py:1100
-#: apps/examples/forms.py:546
+#: apps/examples/forms.py:547
 msgid "Logo"
 msgstr ""
 
-#: apps/epg_admin/forms.py:216 apps/epg_admin/tables.py:196
+#: apps/epg_admin/forms.py:223 apps/epg_admin/tables.py:196
 msgid "Logo Size"
 msgstr ""
 
-#: apps/epg_admin/forms.py:226
+#: apps/epg_admin/forms.py:233
 msgid "EPG Lookup"
 msgstr ""
 
-#: apps/epg_admin/forms.py:234 apps/epg_admin/tables.py:195
+#: apps/epg_admin/forms.py:241 apps/epg_admin/tables.py:195
 msgid "Order"
 msgstr ""
 
-#: apps/epg_admin/forms.py:240 apps/epg_admin/forms.py:340
+#: apps/epg_admin/forms.py:247 apps/epg_admin/forms.py:347
 msgid "Category ID"
 msgstr ""
 
-#: apps/epg_admin/forms.py:346
+#: apps/epg_admin/forms.py:353
 #, python-format
 msgid "%(label)s does not exist."
 msgstr ""
 
-#: apps/epg_admin/forms.py:353
+#: apps/epg_admin/forms.py:360
 msgid "Search key, ID, identity"
 msgstr ""
 
-#: apps/epg_admin/forms.py:355 apps/epg_admin/forms.py:380
-#: apps/epg_admin/forms.py:416 apps/epg_admin/forms.py:450
-#: apps/epg_admin/forms.py:653 apps/epg_admin/tables.py:297
+#: apps/epg_admin/forms.py:362 apps/epg_admin/forms.py:387
+#: apps/epg_admin/forms.py:423 apps/epg_admin/forms.py:457
+#: apps/epg_admin/forms.py:660 apps/epg_admin/tables.py:297
 #: apps/epg_admin/tables.py:456 apps/epg_admin/tables.py:639
-#: apps/examples/forms.py:91 apps/examples/forms.py:131
-#: apps/examples/forms.py:206 apps/examples/forms.py:503
+#: apps/examples/forms.py:89 apps/examples/forms.py:129
+#: apps/examples/forms.py:204 apps/examples/forms.py:504
 #: apps/examples/tables.py:41 oldman/apps/admin/model_admin.py:495
 #: oldman/web/auth/tables.py:131
 #: templates/pages/examples/cache/_model_result.html:18
@@ -346,125 +346,125 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: apps/epg_admin/forms.py:356 apps/epg_admin/forms.py:381
-#: apps/epg_admin/forms.py:417 apps/epg_admin/forms.py:654
+#: apps/epg_admin/forms.py:363 apps/epg_admin/forms.py:388
+#: apps/epg_admin/forms.py:424 apps/epg_admin/forms.py:661
 msgid "Provisional"
 msgstr ""
 
-#: apps/epg_admin/forms.py:356 apps/epg_admin/forms.py:381
-#: apps/epg_admin/forms.py:417 apps/epg_admin/forms.py:511
-#: apps/epg_admin/forms.py:654
+#: apps/epg_admin/forms.py:363 apps/epg_admin/forms.py:388
+#: apps/epg_admin/forms.py:424 apps/epg_admin/forms.py:518
+#: apps/epg_admin/forms.py:661
 msgid "Accepted"
 msgstr ""
 
-#: apps/epg_admin/forms.py:356 apps/epg_admin/forms.py:381
-#: apps/epg_admin/forms.py:417 apps/epg_admin/forms.py:512
-#: apps/epg_admin/forms.py:654
+#: apps/epg_admin/forms.py:363 apps/epg_admin/forms.py:388
+#: apps/epg_admin/forms.py:424 apps/epg_admin/forms.py:519
+#: apps/epg_admin/forms.py:661
 msgid "Rejected"
 msgstr ""
 
-#: apps/epg_admin/forms.py:356 apps/epg_admin/forms.py:381
-#: apps/epg_admin/forms.py:417 apps/epg_admin/forms.py:513
-#: apps/epg_admin/forms.py:654
+#: apps/epg_admin/forms.py:363 apps/epg_admin/forms.py:388
+#: apps/epg_admin/forms.py:424 apps/epg_admin/forms.py:520
+#: apps/epg_admin/forms.py:661
 msgid "Manual Review"
 msgstr ""
 
-#: apps/epg_admin/forms.py:359 apps/epg_admin/forms.py:376
+#: apps/epg_admin/forms.py:366 apps/epg_admin/forms.py:383
 #: apps/epg_admin/tables.py:296
 msgid "Owner Country"
 msgstr ""
 
-#: apps/epg_admin/forms.py:360
+#: apps/epg_admin/forms.py:367
 msgid "Confidence Min"
 msgstr ""
 
-#: apps/epg_admin/forms.py:361
+#: apps/epg_admin/forms.py:368
 msgid "Confidence Max"
 msgstr ""
 
-#: apps/epg_admin/forms.py:375 apps/epg_admin/tables.py:294
+#: apps/epg_admin/forms.py:382 apps/epg_admin/tables.py:294
 msgid "Channel Key"
 msgstr ""
 
-#: apps/epg_admin/forms.py:377
+#: apps/epg_admin/forms.py:384
 #: templates/pages/examples/config/_file_result.html:18
 #: templates/pages/examples/config/file.html:17
 msgid "Channel ID"
 msgstr ""
 
-#: apps/epg_admin/forms.py:378
+#: apps/epg_admin/forms.py:385
 msgid "Identity Name"
 msgstr ""
 
-#: apps/epg_admin/forms.py:384 apps/epg_admin/forms.py:658
+#: apps/epg_admin/forms.py:391 apps/epg_admin/forms.py:665
 #: apps/epg_admin/tables.py:298
 msgid "Confidence"
 msgstr ""
 
-#: apps/epg_admin/forms.py:385 apps/epg_admin/forms.py:659
+#: apps/epg_admin/forms.py:392 apps/epg_admin/forms.py:666
 #: apps/epg_admin/tables.py:403
 msgid "Evidence JSON"
 msgstr ""
 
-#: apps/epg_admin/forms.py:414
+#: apps/epg_admin/forms.py:421
 msgid "Search TVG ID, name, channel"
 msgstr ""
 
-#: apps/epg_admin/forms.py:417 apps/epg_admin/forms.py:654
+#: apps/epg_admin/forms.py:424 apps/epg_admin/forms.py:661
 msgid "Retired"
 msgstr ""
 
-#: apps/epg_admin/forms.py:422 apps/epg_admin/tables.py:455
+#: apps/epg_admin/forms.py:429 apps/epg_admin/tables.py:455
 msgid "Version"
 msgstr ""
 
-#: apps/epg_admin/forms.py:423 apps/epg_admin/tables.py:457
+#: apps/epg_admin/forms.py:430 apps/epg_admin/tables.py:457
 #: apps/epg_admin/tables.py:593 templates/pages/examples/ui/buttons.html:74
 #: templates/pages/examples/ui/progress-loading.html:19
 msgid "Default"
 msgstr ""
 
-#: apps/epg_admin/forms.py:423
+#: apps/epg_admin/forms.py:430
 msgid "All feeds"
 msgstr ""
 
-#: apps/epg_admin/forms.py:423 apps/epg_admin/tables.py:594
+#: apps/epg_admin/forms.py:430 apps/epg_admin/tables.py:594
 msgid "Variant"
 msgstr ""
 
-#: apps/epg_admin/forms.py:424
+#: apps/epg_admin/forms.py:431
 msgid "All logos"
 msgstr ""
 
-#: apps/epg_admin/forms.py:424
+#: apps/epg_admin/forms.py:431
 msgid "Has logo"
 msgstr ""
 
-#: apps/epg_admin/forms.py:424
+#: apps/epg_admin/forms.py:431
 msgid "No logo"
 msgstr ""
 
-#: apps/epg_admin/forms.py:425 apps/epg_admin/forms.py:579
+#: apps/epg_admin/forms.py:432 apps/epg_admin/forms.py:586
 msgid "Created From"
 msgstr ""
 
-#: apps/epg_admin/forms.py:426 apps/epg_admin/forms.py:585
+#: apps/epg_admin/forms.py:433 apps/epg_admin/forms.py:592
 msgid "Created To"
 msgstr ""
 
-#: apps/epg_admin/forms.py:427
+#: apps/epg_admin/forms.py:434
 msgid "Updated From"
 msgstr ""
 
-#: apps/epg_admin/forms.py:428
+#: apps/epg_admin/forms.py:435
 msgid "Updated To"
 msgstr ""
 
-#: apps/epg_admin/forms.py:447
+#: apps/epg_admin/forms.py:454
 msgid "Search source, key, payload, feed"
 msgstr ""
 
-#: apps/epg_admin/forms.py:448 apps/epg_admin/tables.py:634
+#: apps/epg_admin/forms.py:455 apps/epg_admin/tables.py:634
 #: apps/epg_admin/tables.py:780 apps/epg_admin/tables.py:920
 #: apps/epg_admin/tables.py:1063 apps/epg_admin/views.py:882
 #: apps/examples/chart_views.py:121 templates/pages/dashboard.html:65
@@ -473,150 +473,150 @@ msgstr ""
 msgid "Source"
 msgstr ""
 
-#: apps/epg_admin/forms.py:453 apps/examples/chart_views.py:521
-#: apps/examples/forms.py:66 apps/examples/forms.py:137
-#: apps/examples/forms.py:207 apps/examples/forms.py:237
-#: apps/examples/forms.py:504 oldman/web/auth/forms.py:147
-#: oldman/web/auth/forms.py:399 oldman/web/auth/tables.py:45
+#: apps/epg_admin/forms.py:460 apps/examples/chart_views.py:521
+#: apps/examples/forms.py:64 apps/examples/forms.py:135
+#: apps/examples/forms.py:205 apps/examples/forms.py:235
+#: apps/examples/forms.py:505 oldman/web/auth/forms.py:151
+#: oldman/web/auth/forms.py:403 oldman/web/auth/tables.py:45
 #: oldman/web/templates/oldman/auth/user_session_content.html:29
 #: templates/pages/examples/auth/identity.html:12
 msgid "Active"
 msgstr ""
 
-#: apps/epg_admin/forms.py:454 apps/epg_admin/tables.py:642
+#: apps/epg_admin/forms.py:461 apps/epg_admin/tables.py:642
 #: templates/pages/dashboard.html:67
 msgid "Disappeared"
 msgstr ""
 
-#: apps/epg_admin/forms.py:455
+#: apps/epg_admin/forms.py:462
 msgid "Stale"
 msgstr ""
 
-#: apps/epg_admin/forms.py:456 apps/epg_admin/forms.py:514
+#: apps/epg_admin/forms.py:463 apps/epg_admin/forms.py:521
 msgid "Ignored"
 msgstr ""
 
-#: apps/epg_admin/forms.py:457 templates/pages/examples/charts/states.html:21
+#: apps/epg_admin/forms.py:464 templates/pages/examples/charts/states.html:21
 #: templates/pages/examples/messages/page.html:19
 #: templates/pages/examples/notifications/generator.html:36
 msgid "Error"
 msgstr ""
 
-#: apps/epg_admin/forms.py:462 apps/epg_admin/tables.py:636
+#: apps/epg_admin/forms.py:469 apps/epg_admin/tables.py:636
 msgid "Kind"
 msgstr ""
 
-#: apps/epg_admin/forms.py:464 apps/epg_admin/forms.py:489
-#: apps/epg_admin/forms.py:546 apps/epg_admin/models.py:218
+#: apps/epg_admin/forms.py:471 apps/epg_admin/forms.py:496
+#: apps/epg_admin/forms.py:553 apps/epg_admin/models.py:218
 #: apps/epg_admin/tables.py:960
 msgid "Catalog Feed"
 msgstr ""
 
-#: apps/epg_admin/forms.py:470
+#: apps/epg_admin/forms.py:477
 msgid "Last Seen From"
 msgstr ""
 
-#: apps/epg_admin/forms.py:471
+#: apps/epg_admin/forms.py:478
 msgid "Last Seen To"
 msgstr ""
 
-#: apps/epg_admin/forms.py:487
+#: apps/epg_admin/forms.py:494
 msgid "Search feed, hash, source"
 msgstr ""
 
-#: apps/epg_admin/forms.py:495
+#: apps/epg_admin/forms.py:502
 msgid "Source Kind"
 msgstr ""
 
-#: apps/epg_admin/forms.py:496 apps/epg_admin/tables.py:781
+#: apps/epg_admin/forms.py:503 apps/epg_admin/tables.py:781
 msgid "Mime"
 msgstr ""
 
-#: apps/epg_admin/forms.py:497 apps/epg_admin/tables.py:813
+#: apps/epg_admin/forms.py:504 apps/epg_admin/tables.py:813
 msgid "Quality Min"
 msgstr ""
 
-#: apps/epg_admin/forms.py:498 apps/epg_admin/tables.py:818
+#: apps/epg_admin/forms.py:505 apps/epg_admin/tables.py:818
 msgid "Quality Max"
 msgstr ""
 
-#: apps/epg_admin/forms.py:515
+#: apps/epg_admin/forms.py:522
 msgid "Merged"
 msgstr ""
 
-#: apps/epg_admin/forms.py:522
+#: apps/epg_admin/forms.py:529
 msgid "Search scope, reason, operator, feed"
 msgstr ""
 
-#: apps/epg_admin/forms.py:523 apps/epg_admin/tables.py:919
+#: apps/epg_admin/forms.py:530 apps/epg_admin/tables.py:919
 #: templates/pages/dashboard.html:98
 msgid "Scope"
 msgstr ""
 
-#: apps/epg_admin/forms.py:525 apps/epg_admin/forms.py:604
+#: apps/epg_admin/forms.py:532 apps/epg_admin/forms.py:611
 #: apps/epg_admin/tables.py:923 apps/epg_admin/tables.py:1100
 #: templates/pages/dashboard.html:99
 msgid "Decision"
 msgstr ""
 
-#: apps/epg_admin/forms.py:526
+#: apps/epg_admin/forms.py:533
 msgid "All decisions"
 msgstr ""
 
-#: apps/epg_admin/forms.py:530
+#: apps/epg_admin/forms.py:537
 msgid "Operator"
 msgstr ""
 
-#: apps/epg_admin/forms.py:532 apps/epg_admin/tables.py:952
+#: apps/epg_admin/forms.py:539 apps/epg_admin/tables.py:952
 msgid "Source Record"
 msgstr ""
 
-#: apps/epg_admin/forms.py:539 apps/epg_admin/forms.py:627
+#: apps/epg_admin/forms.py:546 apps/epg_admin/forms.py:634
 #: apps/epg_admin/models.py:168 apps/epg_admin/tables.py:450
 #: apps/epg_admin/tables.py:956
 msgid "Catalog Channel"
 msgstr ""
 
-#: apps/epg_admin/forms.py:567
+#: apps/epg_admin/forms.py:574
 msgid "Search title, source, description"
 msgstr ""
 
-#: apps/epg_admin/forms.py:569 apps/epg_admin/tables.py:1060
+#: apps/epg_admin/forms.py:576 apps/epg_admin/tables.py:1060
 #: apps/epg_admin/views.py:881
 msgid "Type"
 msgstr ""
 
-#: apps/epg_admin/forms.py:570
+#: apps/epg_admin/forms.py:577
 msgid "All types"
 msgstr ""
 
-#: apps/epg_admin/forms.py:570
+#: apps/epg_admin/forms.py:577
 msgid "Decisions"
 msgstr ""
 
-#: apps/epg_admin/forms.py:570 templates/pages/dashboard.html:133
+#: apps/epg_admin/forms.py:577 templates/pages/dashboard.html:133
 #: templates/pages/dashboard_analytics.html:95
 msgid "Logo Quality"
 msgstr ""
 
-#: apps/epg_admin/forms.py:570 apps/epg_admin/tables.py:1100
+#: apps/epg_admin/forms.py:577 apps/epg_admin/tables.py:1100
 msgid "Upstream"
 msgstr ""
 
-#: apps/epg_admin/forms.py:574 apps/epg_admin/tables.py:1061
+#: apps/epg_admin/forms.py:581 apps/epg_admin/tables.py:1061
 msgid "Severity"
 msgstr ""
 
-#: apps/epg_admin/forms.py:575
+#: apps/epg_admin/forms.py:582
 msgid "All severity"
 msgstr ""
 
-#: apps/epg_admin/forms.py:575 apps/examples/chart_views.py:533
-#: apps/examples/forms.py:75 templates/pages/notifications/index.html:47
+#: apps/epg_admin/forms.py:582 apps/examples/chart_views.py:533
+#: apps/examples/forms.py:73 templates/pages/notifications/index.html:47
 msgid "Critical"
 msgstr ""
 
-#: apps/epg_admin/forms.py:575 templates/pages/examples/messages/page.html:18
+#: apps/epg_admin/forms.py:582 templates/pages/examples/messages/page.html:18
 #: templates/pages/examples/notifications/generator.html:35
 #: templates/pages/examples/ui/alerts.html:21
 #: templates/pages/examples/ui/badges-avatars.html:25
@@ -630,7 +630,7 @@ msgstr ""
 msgid "Warning"
 msgstr ""
 
-#: apps/epg_admin/forms.py:575 templates/pages/examples/messages/page.html:17
+#: apps/epg_admin/forms.py:582 templates/pages/examples/messages/page.html:17
 #: templates/pages/examples/notifications/generator.html:34
 #: templates/pages/examples/ui/badges-avatars.html:24
 #: templates/pages/examples/ui/badges-avatars.html:36
@@ -642,71 +642,71 @@ msgstr ""
 msgid "Info"
 msgstr ""
 
-#: apps/epg_admin/forms.py:609 apps/epg_admin/tables.py:924
+#: apps/epg_admin/forms.py:616 apps/epg_admin/tables.py:924
 #: templates/pages/dashboard.html:100
 msgid "Reason"
 msgstr ""
 
-#: apps/epg_admin/forms.py:634
+#: apps/epg_admin/forms.py:641
 msgid "Feed Suffix"
 msgstr ""
 
-#: apps/epg_admin/forms.py:636
+#: apps/epg_admin/forms.py:643
 msgid "Default Feed"
 msgstr ""
 
-#: apps/epg_admin/forms.py:637
+#: apps/epg_admin/forms.py:644
 msgid "Canonical Name"
 msgstr ""
 
-#: apps/epg_admin/forms.py:638
+#: apps/epg_admin/forms.py:645
 msgid "Accepted Names"
 msgstr ""
 
-#: apps/epg_admin/forms.py:639
+#: apps/epg_admin/forms.py:646
 msgid "Compatible TVG IDs"
 msgstr ""
 
-#: apps/epg_admin/forms.py:641 apps/epg_admin/tables.py:452
+#: apps/epg_admin/forms.py:648 apps/epg_admin/tables.py:452
 #: templates/pages/examples/tables/realtime.html:21
 #: templates/pages/examples/ui/cards.html:15
 #: templates/pages/examples/ui/tabs-disclosure.html:66
 msgid "Region"
 msgstr ""
 
-#: apps/epg_admin/forms.py:642
+#: apps/epg_admin/forms.py:649
 msgid "Language Hints"
 msgstr ""
 
-#: apps/epg_admin/forms.py:643
+#: apps/epg_admin/forms.py:650
 msgid "Timezone Hints"
 msgstr ""
 
-#: apps/epg_admin/forms.py:644
+#: apps/epg_admin/forms.py:651
 msgid "Version Kind"
 msgstr ""
 
-#: apps/epg_admin/forms.py:645
+#: apps/epg_admin/forms.py:652
 msgid "Wikidata QID"
 msgstr ""
 
-#: apps/epg_admin/forms.py:646
+#: apps/epg_admin/forms.py:653
 msgid "Wikipedia Title"
 msgstr ""
 
-#: apps/epg_admin/forms.py:647
+#: apps/epg_admin/forms.py:654
 msgid "Official Website"
 msgstr ""
 
-#: apps/epg_admin/forms.py:649
+#: apps/epg_admin/forms.py:656
 msgid "Description Language"
 msgstr ""
 
-#: apps/epg_admin/forms.py:650
+#: apps/epg_admin/forms.py:657
 msgid "Description Source Type"
 msgstr ""
 
-#: apps/epg_admin/forms.py:651
+#: apps/epg_admin/forms.py:658
 msgid "Description Source URL"
 msgstr ""
 
@@ -881,7 +881,7 @@ msgstr ""
 msgid "No catalog channels found."
 msgstr ""
 
-#: apps/epg_admin/tables.py:295 apps/examples/forms.py:434
+#: apps/epg_admin/tables.py:295 apps/examples/forms.py:432
 msgid "Identity"
 msgstr ""
 
@@ -1180,7 +1180,7 @@ msgid "Average progress"
 msgstr ""
 
 #: apps/examples/chart_views.py:222 apps/examples/chart_views.py:433
-#: apps/examples/forms.py:133 apps/examples/forms.py:197
+#: apps/examples/forms.py:131 apps/examples/forms.py:195
 #: apps/examples/tables.py:44
 #: templates/partials/examples/tables/static_project_table.html:12
 msgid "Budget"
@@ -1243,29 +1243,29 @@ msgstr ""
 msgid "Empty"
 msgstr ""
 
-#: apps/examples/chart_views.py:522 apps/examples/forms.py:69
+#: apps/examples/chart_views.py:522 apps/examples/forms.py:67
 #: templates/pages/examples/tasks/_controls.html:11
 msgid "Completed"
 msgstr ""
 
-#: apps/examples/chart_views.py:523 apps/examples/forms.py:68
-#: apps/examples/forms.py:207 apps/examples/forms.py:504
+#: apps/examples/chart_views.py:523 apps/examples/forms.py:66
+#: apps/examples/forms.py:205 apps/examples/forms.py:505
 msgid "Paused"
 msgstr ""
 
-#: apps/examples/chart_views.py:524 apps/examples/forms.py:65
-#: apps/examples/forms.py:207
+#: apps/examples/chart_views.py:524 apps/examples/forms.py:63
+#: apps/examples/forms.py:205
 msgid "Planned"
 msgstr ""
 
-#: apps/examples/chart_views.py:525 apps/examples/forms.py:67
+#: apps/examples/chart_views.py:525 apps/examples/forms.py:65
 #: apps/examples/views/sortable.py:23
 #: templates/pages/examples/ui/tabs-disclosure.html:88
 msgid "Review"
 msgstr ""
 
-#: apps/examples/chart_views.py:536 apps/examples/forms.py:73
-#: apps/examples/forms.py:212 templates/pages/examples/charts/states.html:17
+#: apps/examples/chart_views.py:536 apps/examples/forms.py:71
+#: apps/examples/forms.py:210 templates/pages/examples/charts/states.html:17
 msgid "Normal"
 msgstr ""
 
@@ -1286,71 +1286,71 @@ msgid ""
 "backend."
 msgstr ""
 
-#: apps/examples/forms.py:57
+#: apps/examples/forms.py:55
 msgid "All countries"
 msgstr ""
 
-#: apps/examples/forms.py:58 apps/examples/forms.py:217
+#: apps/examples/forms.py:56 apps/examples/forms.py:215
 msgid "United States"
 msgstr ""
 
-#: apps/examples/forms.py:59
+#: apps/examples/forms.py:57
 msgid "United Kingdom"
 msgstr ""
 
-#: apps/examples/forms.py:60
+#: apps/examples/forms.py:58
 msgid "Canada"
 msgstr ""
 
-#: apps/examples/forms.py:61
+#: apps/examples/forms.py:59
 msgid "Australia"
 msgstr ""
 
-#: apps/examples/forms.py:82
+#: apps/examples/forms.py:80
 msgid "All teams"
 msgstr ""
 
-#: apps/examples/forms.py:89
+#: apps/examples/forms.py:87
 msgid "Name, slug, team or description"
 msgstr ""
 
-#: apps/examples/forms.py:90 apps/examples/forms.py:124
+#: apps/examples/forms.py:88 apps/examples/forms.py:122
 #: apps/examples/tables.py:40 templates/pages/examples/auth/guards.html:40
 #: templates/partials/examples/tables/static_project_table.html:7
 msgid "Team"
 msgstr ""
 
-#: apps/examples/forms.py:91
+#: apps/examples/forms.py:89
 msgid "All statuses"
 msgstr ""
 
-#: apps/examples/forms.py:92 apps/examples/forms.py:132
-#: apps/examples/forms.py:211 apps/examples/tables.py:42
+#: apps/examples/forms.py:90 apps/examples/forms.py:130
+#: apps/examples/forms.py:209 apps/examples/tables.py:42
 #: templates/partials/examples/tables/static_project_table.html:9
 msgid "Priority"
 msgstr ""
 
-#: apps/examples/forms.py:92
+#: apps/examples/forms.py:90
 msgid "All priorities"
 msgstr ""
 
-#: apps/examples/forms.py:94
+#: apps/examples/forms.py:92
 msgid "Availability"
 msgstr ""
 
-#: apps/examples/forms.py:95
+#: apps/examples/forms.py:93
 msgid "All projects"
 msgstr ""
 
-#: apps/examples/forms.py:95
+#: apps/examples/forms.py:93
 msgid "Active only"
 msgstr ""
 
-#: apps/examples/forms.py:95
+#: apps/examples/forms.py:93
 msgid "Archived only"
 msgstr ""
 
-#: apps/examples/forms.py:112 apps/examples/tables.py:39
+#: apps/examples/forms.py:110 apps/examples/tables.py:39
 #: templates/pages/examples/cache/models.html:21
 #: templates/pages/examples/communication/_result.html:7
 #: templates/pages/examples/messages/feedback.html:30
@@ -1359,118 +1359,118 @@ msgstr ""
 msgid "Project"
 msgstr ""
 
-#: apps/examples/forms.py:114
+#: apps/examples/forms.py:112
 #: templates/pages/examples/communication/_result.html:20
 msgid "Receiving service"
 msgstr ""
 
-#: apps/examples/forms.py:127 apps/examples/views/__init__.py:62
+#: apps/examples/forms.py:125 apps/examples/views/__init__.py:62
 #: templates/partials/sidebar.html:110
 msgid "Slug"
 msgstr ""
 
-#: apps/examples/forms.py:134 apps/examples/tables.py:43
+#: apps/examples/forms.py:132 apps/examples/tables.py:43
 #: templates/pages/examples/communication/_result.html:9
 #: templates/partials/examples/tables/static_project_table.html:10
 msgid "Progress"
 msgstr ""
 
-#: apps/examples/forms.py:135
+#: apps/examples/forms.py:133
 #: templates/partials/examples/tables/static_project_table.html:13
 msgid "Start date"
 msgstr ""
 
-#: apps/examples/forms.py:136
+#: apps/examples/forms.py:134
 #: templates/partials/examples/tables/static_project_table.html:14
 msgid "End date"
 msgstr ""
 
-#: apps/examples/forms.py:179
+#: apps/examples/forms.py:177
 msgid "A project with this slug already exists."
 msgstr ""
 
-#: apps/examples/forms.py:187
+#: apps/examples/forms.py:185
 msgid "End date must not be earlier than start date."
 msgstr ""
 
-#: apps/examples/forms.py:195 oldman/apps/admin/model_admin.py:493
-#: oldman/auth/commands.py:87 oldman/web/auth/forms.py:389
+#: apps/examples/forms.py:193 oldman/apps/admin/model_admin.py:493
+#: oldman/auth/commands.py:87 oldman/web/auth/forms.py:393
 #: oldman/web/auth/password_reset.py:55 oldman/web/auth/tables.py:129
 msgid "Email"
 msgstr ""
 
-#: apps/examples/forms.py:196
+#: apps/examples/forms.py:194
 msgid "Age"
 msgstr ""
 
-#: apps/examples/forms.py:198
+#: apps/examples/forms.py:196
 msgid "Notes"
 msgstr ""
 
-#: apps/examples/forms.py:199
+#: apps/examples/forms.py:197
 #: templates/pages/examples/config/_file_result.html:18
 msgid "Enabled"
 msgstr ""
 
-#: apps/examples/forms.py:216
+#: apps/examples/forms.py:214
 msgid "Regions"
 msgstr ""
 
-#: apps/examples/forms.py:217
+#: apps/examples/forms.py:215
 msgid "Europe"
 msgstr ""
 
-#: apps/examples/forms.py:217
+#: apps/examples/forms.py:215
 msgid "Asia Pacific"
 msgstr ""
 
-#: apps/examples/forms.py:220
+#: apps/examples/forms.py:218
 msgid "Enable notifications"
 msgstr ""
 
-#: apps/examples/forms.py:230
+#: apps/examples/forms.py:228
 msgid "Submit layout"
 msgstr ""
 
-#: apps/examples/forms.py:237 oldman/web/auth/forms.py:399
+#: apps/examples/forms.py:235 oldman/web/auth/forms.py:403
 msgid "Can sign in"
 msgstr ""
 
-#: apps/examples/forms.py:238
+#: apps/examples/forms.py:236
 msgid "Beta features"
 msgstr ""
 
-#: apps/examples/forms.py:238
+#: apps/examples/forms.py:236
 msgid "Try features before release"
 msgstr ""
 
-#: apps/examples/forms.py:239
+#: apps/examples/forms.py:237
 msgid "Newsletter"
 msgstr ""
 
-#: apps/examples/forms.py:239
+#: apps/examples/forms.py:237
 msgid "Product updates once a month"
 msgstr ""
 
-#: apps/examples/forms.py:240
+#: apps/examples/forms.py:238
 msgid "Accept the terms"
 msgstr ""
 
-#: apps/examples/forms.py:244
+#: apps/examples/forms.py:242
 msgid "Agreements"
 msgstr ""
 
-#: apps/examples/forms.py:244
+#: apps/examples/forms.py:242
 msgid "Required before the profile goes live"
 msgstr ""
 
-#: apps/examples/forms.py:245
+#: apps/examples/forms.py:243
 msgid "Save booleans"
 msgstr ""
 
-#: apps/examples/forms.py:252 oldman/apps/admin/model_admin.py:492
-#: oldman/auth/commands.py:31 oldman/web/auth/forms.py:117
-#: oldman/web/auth/forms.py:384 oldman/web/auth/tables.py:128
+#: apps/examples/forms.py:250 oldman/apps/admin/model_admin.py:492
+#: oldman/auth/commands.py:31 oldman/web/auth/forms.py:121
+#: oldman/web/auth/forms.py:388 oldman/web/auth/tables.py:128
 #: oldman/web/templates/oldman/auth/user_session_content.html:61
 #: templates/pages/examples/auth/identity.html:10
 #: templates/pages/examples/auth/login.html:18
@@ -1479,247 +1479,269 @@ msgstr ""
 msgid "Username"
 msgstr ""
 
-#: apps/examples/forms.py:253
+#: apps/examples/forms.py:251
 msgid "Start"
 msgstr ""
 
-#: apps/examples/forms.py:254
+#: apps/examples/forms.py:252
 msgid "End"
 msgstr ""
 
-#: apps/examples/forms.py:261
+#: apps/examples/forms.py:259
 msgid "End must be greater than or equal to start."
 msgstr ""
 
-#: apps/examples/forms.py:267
+#: apps/examples/forms.py:265
 msgid "Date"
 msgstr ""
 
-#: apps/examples/forms.py:268
+#: apps/examples/forms.py:266
 msgid "Time"
 msgstr ""
 
-#: apps/examples/forms.py:270
+#: apps/examples/forms.py:268
 msgid "Scheduled at"
 msgstr ""
 
-#: apps/examples/forms.py:281
+#: apps/examples/forms.py:279
 msgid "Phone"
 msgstr ""
 
-#: apps/examples/forms.py:286
+#: apps/examples/forms.py:284
 msgid "Date code"
 msgstr ""
 
-#: apps/examples/forms.py:291
+#: apps/examples/forms.py:289
 msgid "Amount"
 msgstr ""
 
-#: apps/examples/forms.py:300
+#: apps/examples/forms.py:298
 msgid "Utilization"
 msgstr ""
 
-#: apps/examples/forms.py:306
+#: apps/examples/forms.py:304
 msgid "Page title"
 msgstr ""
 
-#: apps/examples/forms.py:308
+#: apps/examples/forms.py:306
 msgid "ASCII slug"
 msgstr ""
 
-#: apps/examples/forms.py:311
+#: apps/examples/forms.py:309
 msgid ""
 "Generated from the page title while you type; you can still enter a "
 "custom slug."
 msgstr ""
 
-#: apps/examples/forms.py:313
+#: apps/examples/forms.py:311
 msgid "Localized title"
 msgstr ""
 
-#: apps/examples/forms.py:315
+#: apps/examples/forms.py:313
 msgid "Unicode slug"
 msgstr ""
 
-#: apps/examples/forms.py:319
+#: apps/examples/forms.py:317
 msgid ""
 "Unicode letters stay visible while spaces and punctuation become "
 "separators."
 msgstr ""
 
-#: apps/examples/forms.py:332
+#: apps/examples/forms.py:330
 msgid "Worker replicas"
 msgstr ""
 
-#: apps/examples/forms.py:337
+#: apps/examples/forms.py:335
 msgid "Whole-number steps from 1 through 10."
 msgstr ""
 
-#: apps/examples/forms.py:340
+#: apps/examples/forms.py:338
 msgid "Buffer seconds"
 msgstr ""
 
-#: apps/examples/forms.py:346
+#: apps/examples/forms.py:344
 msgid "Half-second steps from 0 through 30."
 msgstr ""
 
-#: apps/examples/forms.py:358
+#: apps/examples/forms.py:356
 msgid "Keywords"
 msgstr ""
 
-#: apps/examples/forms.py:362
+#: apps/examples/forms.py:360
 msgid "Enter or paste comma-separated keywords."
 msgstr ""
 
-#: apps/examples/forms.py:365
+#: apps/examples/forms.py:363
 msgid "Aliases"
 msgstr ""
 
-#: apps/examples/forms.py:369
+#: apps/examples/forms.py:367
 msgid "This field uses a vertical bar as its separator."
 msgstr ""
 
-#: apps/examples/forms.py:372
+#: apps/examples/forms.py:370
 msgid "Categories"
 msgstr ""
 
-#: apps/examples/forms.py:373
+#: apps/examples/forms.py:371
 msgid "Backend"
 msgstr ""
 
-#: apps/examples/forms.py:373
+#: apps/examples/forms.py:371
 msgid "Operations"
 msgstr ""
 
-#: apps/examples/forms.py:377
+#: apps/examples/forms.py:375
 msgid "Choose one or more fixed local options."
 msgstr ""
 
-#: apps/examples/forms.py:380
+#: apps/examples/forms.py:378
 msgid "Database tags"
 msgstr ""
 
-#: apps/examples/forms.py:387
+#: apps/examples/forms.py:385
 msgid "Search and select tags from the example database."
 msgstr ""
 
-#: apps/examples/forms.py:400
+#: apps/examples/forms.py:398
 msgid "Brand color"
 msgstr ""
 
-#: apps/examples/forms.py:403
+#: apps/examples/forms.py:401
 msgid "Falls back to the browser's native color control without JavaScript."
 msgstr ""
 
-#: apps/examples/forms.py:406
+#: apps/examples/forms.py:404
 msgid "Overlay color"
 msgstr ""
 
-#: apps/examples/forms.py:409
+#: apps/examples/forms.py:407
 msgid "The enhanced picker keeps the alpha channel in the submitted HEX value."
 msgstr ""
 
-#: apps/examples/forms.py:418
+#: apps/examples/forms.py:416
 msgid "Article title"
 msgstr ""
 
-#: apps/examples/forms.py:420
+#: apps/examples/forms.py:418
 msgid "Article body"
 msgstr ""
 
-#: apps/examples/forms.py:421
+#: apps/examples/forms.py:419
 msgid ""
 "<h2>Oldman release notes</h2><p>Use the toolbar to edit this trusted "
 "content.</p>"
 msgstr ""
 
-#: apps/examples/forms.py:423
+#: apps/examples/forms.py:421
 msgid ""
 "The textarea remains the submitted control; Quill only enhances the "
 "editing experience."
 msgstr ""
 
-#: apps/examples/forms.py:437
+#: apps/examples/forms.py:435
 msgid "Choose the owning team and the stable project identity."
 msgstr ""
 
-#: apps/examples/forms.py:440
+#: apps/examples/forms.py:438
 msgid "Planning"
 msgstr ""
 
-#: apps/examples/forms.py:443
+#: apps/examples/forms.py:441
 msgid "Set the operational state, priority, budget and progress."
 msgstr ""
 
-#: apps/examples/forms.py:446
+#: apps/examples/forms.py:444
 msgid "Details"
 msgstr ""
 
-#: apps/examples/forms.py:450
+#: apps/examples/forms.py:448
 msgid "Review the optional schedule and description before saving."
 msgstr ""
 
-#: apps/examples/forms.py:452 apps/examples/views/tables.py:114
+#: apps/examples/forms.py:450 apps/examples/views/tables.py:114
 #: templates/pages/examples/ui/buttons.html:82
 msgid "Create project"
 msgstr ""
 
-#: apps/examples/forms.py:463 oldman/cli/_main.py:314
+#: apps/examples/forms.py:461 oldman/cli/_main.py:314
 #: templates/pages/examples/config/_file_result.html:18
 msgid "Display name"
 msgstr ""
 
-#: apps/examples/forms.py:465
+#: apps/examples/forms.py:463
 #: templates/pages/examples/storage/lifecycle.html:24
 msgid "Document"
 msgstr ""
 
-#: apps/examples/forms.py:470
+#: apps/examples/forms.py:465
+msgid "Drop the required document here or click to choose."
+msgstr ""
+
+#: apps/examples/forms.py:466
+msgid "TXT or PDF up to 1 MiB."
+msgstr ""
+
+#: apps/examples/forms.py:469
 #: templates/pages/examples/storage/lifecycle.html:24
 msgid "Preview image"
+msgstr ""
+
+#: apps/examples/forms.py:471
+msgid "Drop an optional image preview here or click to choose."
+msgstr ""
+
+#: apps/examples/forms.py:472 apps/examples/forms.py:489
+msgid "PNG, JPG or WebP up to 512 KiB."
 msgstr ""
 
 #: apps/examples/forms.py:486
 msgid "Temporary preview image"
 msgstr ""
 
-#: apps/examples/forms.py:501
+#: apps/examples/forms.py:488
+msgid ""
+"Choose a temporary replacement; the database transaction will be rolled "
+"back."
+msgstr ""
+
+#: apps/examples/forms.py:502
 msgid "Profile name"
 msgstr ""
 
-#: apps/examples/forms.py:504 oldman/web/auth/tables.py:45
+#: apps/examples/forms.py:505 oldman/web/auth/tables.py:45
 #: oldman/web/templates/oldman/auth/user_session_content.html:31
 #: templates/pages/examples/ui/badges-avatars.html:15
 #: templates/pages/examples/ui/buttons.html:93
 msgid "Disabled"
 msgstr ""
 
-#: apps/examples/forms.py:527
+#: apps/examples/forms.py:528
 msgid "A stream profile with this name already exists."
 msgstr ""
 
-#: apps/examples/forms.py:537
+#: apps/examples/forms.py:538
 msgid "Source URLs must be unique."
 msgstr ""
 
-#: apps/examples/forms.py:575 apps/examples/forms.py:650
-#: apps/examples/forms.py:655
+#: apps/examples/forms.py:576 apps/examples/forms.py:651
+#: apps/examples/forms.py:656
 msgid "Select an available logo."
 msgstr ""
 
-#: apps/examples/forms.py:578 apps/examples/forms.py:658
+#: apps/examples/forms.py:579 apps/examples/forms.py:659
 msgid "The selected logo does not belong to this country."
 msgstr ""
 
-#: apps/examples/forms.py:592
+#: apps/examples/forms.py:593
 msgid "Logos"
 msgstr ""
 
-#: apps/examples/forms.py:601
+#: apps/examples/forms.py:602
 msgid "Countries"
 msgstr ""
 
-#: apps/examples/forms.py:622
+#: apps/examples/forms.py:623
 msgid "Logo lookup"
 msgstr ""
 
@@ -1842,8 +1864,8 @@ msgstr ""
 #: oldman/web/templates/oldman/auth/partials/user_delete_form.html:9
 #: oldman/web/templates/oldman/dashboard/account/roles/delete_form.html:12
 #: templates/pages/catalog_channels/form.html:30
-#: templates/pages/catalog_feeds/form.html:61
-#: templates/pages/catalog_feeds/form.html:78
+#: templates/pages/catalog_feeds/form.html:37
+#: templates/pages/catalog_feeds/form.html:49
 #: templates/pages/channel_names/form.html:30
 #: templates/pages/channels_epg/form.html:30
 #: templates/pages/epg_list/form.html:30
@@ -2508,7 +2530,7 @@ msgstr ""
 
 #: apps/examples/views/forms.py:251
 msgid ""
-"The server validates the same WTForms declaration used to render these "
+"The server validates the same form declaration used to render these "
 "controls."
 msgstr ""
 
@@ -2776,7 +2798,7 @@ msgstr ""
 msgid "Cancel older example plans before adding more (limit 10)."
 msgstr ""
 
-#: services/web.py:85
+#: services/web.py:86
 msgid "Start the development service with frontend assets from Vite."
 msgstr ""
 
@@ -2894,7 +2916,7 @@ msgid "New Catalog Channel"
 msgstr ""
 
 #: oldman/cli/tui/menus.py:74 templates/pages/catalog_channels/form.html:11
-#: templates/pages/catalog_feeds/form.html:11
+#: templates/pages/catalog_feeds/form.html:12
 #: templates/pages/channel_names/form.html:11
 #: templates/pages/channels_epg/form.html:11
 #: templates/pages/epg_list/form.html:11
@@ -2902,7 +2924,7 @@ msgid "Back"
 msgstr ""
 
 #: templates/pages/catalog_channels/form.html:26
-#: templates/pages/catalog_feeds/form.html:74
+#: templates/pages/catalog_feeds/form.html:45
 #: templates/pages/channel_names/form.html:26
 #: templates/pages/channels_epg/form.html:26
 #: templates/pages/epg_list/form.html:26
@@ -2930,42 +2952,38 @@ msgid ""
 "catalog channel."
 msgstr ""
 
-#: templates/pages/catalog_feeds/form.html:5
-#: templates/pages/catalog_feeds/form.html:10
+#: templates/pages/catalog_feeds/form.html:6
+#: templates/pages/catalog_feeds/form.html:11
 msgid "Edit Catalog Feed"
 msgstr ""
 
-#: templates/pages/catalog_feeds/form.html:5
-#: templates/pages/catalog_feeds/form.html:10
+#: templates/pages/catalog_feeds/form.html:6
+#: templates/pages/catalog_feeds/form.html:11
 #: templates/pages/catalog_feeds/index.html:11
 msgid "New Catalog Feed"
 msgstr ""
 
-#: templates/pages/catalog_feeds/form.html:26
+#: templates/pages/catalog_feeds/form.html:27
 msgid "Logo Upload Preview"
 msgstr ""
 
-#: templates/pages/catalog_feeds/form.html:27
+#: templates/pages/catalog_feeds/form.html:28
 msgid ""
 "Preview only; this does not update CatalogLogoAsset or write files to the"
 " catalog."
 msgstr ""
 
-#: templates/pages/catalog_feeds/form.html:38
+#: templates/pages/catalog_feeds/form.html:33
 msgid "Drop logo preview here or click to choose."
 msgstr ""
 
-#: templates/pages/catalog_feeds/form.html:39
+#: templates/pages/catalog_feeds/form.html:34
 msgid ""
 "PNG, JPG or SVG up to 1 MB. The selected file is previewed in browser "
 "only."
 msgstr ""
 
-#: templates/pages/catalog_feeds/form.html:50
-msgid "Logo preview"
-msgstr ""
-
-#: templates/pages/catalog_feeds/form.html:75
+#: templates/pages/catalog_feeds/form.html:46
 msgid "Delete only when this feed is no longer used by runtime exports."
 msgstr ""
 
@@ -3546,23 +3564,23 @@ msgstr ""
 msgid "User ID"
 msgstr ""
 
-#: oldman/apps/admin/model_admin.py:494 oldman/web/auth/forms.py:393
+#: oldman/apps/admin/model_admin.py:494 oldman/web/auth/forms.py:397
 #: oldman/web/auth/tables.py:130
 #: oldman/web/templates/oldman/auth/user_session_content.html:65
 #: templates/pages/examples/auth/identity.html:11
 msgid "Display Name"
 msgstr ""
 
-#: oldman/apps/admin/model_admin.py:496 oldman/web/auth/forms.py:148
-#: oldman/web/auth/forms.py:400 oldman/web/auth/tables.py:47
+#: oldman/apps/admin/model_admin.py:496 oldman/web/auth/forms.py:152
+#: oldman/web/auth/forms.py:404 oldman/web/auth/tables.py:47
 #: oldman/web/auth/tables.py:132
 #: oldman/web/templates/oldman/auth/user_session_content.html:36
 #: templates/pages/examples/auth/identity.html:13
 msgid "Staff"
 msgstr ""
 
-#: oldman/apps/admin/model_admin.py:497 oldman/web/auth/forms.py:149
-#: oldman/web/auth/forms.py:401 oldman/web/auth/tables.py:49
+#: oldman/apps/admin/model_admin.py:497 oldman/web/auth/forms.py:153
+#: oldman/web/auth/forms.py:405 oldman/web/auth/tables.py:49
 #: oldman/web/auth/tables.py:133
 #: oldman/web/templates/oldman/auth/user_session_content.html:34
 #: templates/pages/examples/auth/identity.html:14
@@ -3660,8 +3678,8 @@ msgid ""
 "tokens, as every active account can sign in here."
 msgstr ""
 
-#: oldman/auth/commands.py:46 oldman/web/auth/forms.py:128
-#: oldman/web/auth/forms.py:429 templates/pages/examples/auth/tokens.html:67
+#: oldman/auth/commands.py:46 oldman/web/auth/forms.py:132
+#: oldman/web/auth/forms.py:433 templates/pages/examples/auth/tokens.html:67
 msgid "Password"
 msgstr ""
 
@@ -4041,14 +4059,14 @@ msgid "Latest 7 days"
 msgstr ""
 
 #: frontend/packages/oldman-web/src/core/http/client.ts:215
-#: oldman/apps/admin/site.py:678 oldman/apps/admin/site.py:755
-#: oldman/apps/admin/site.py:819 oldman/web/auth/forms.py:292
+#: oldman/apps/admin/site.py:689 oldman/apps/admin/site.py:779
+#: oldman/apps/admin/site.py:843 oldman/web/auth/forms.py:296
 #: oldman/web/auth/permissions.py:88 oldman/web/auth/user_management.py:295
 #: oldman/web/auth/user_management.py:342
 #: oldman/web/auth/user_management.py:371
-#: oldman/web/components/charts/views.py:68
-#: oldman/web/components/tables/views.py:375 oldman/web/http.py:75
-#: oldman/web/http.py:120 templates/pages/examples/charts/states.html:22
+#: oldman/web/components/charts/views.py:77
+#: oldman/web/components/tables/views.py:440 oldman/web/http.py:89
+#: oldman/web/http.py:139 templates/pages/examples/charts/states.html:22
 #: templates/pages/examples/tables/states.html:18
 msgid "Permission denied"
 msgstr ""
@@ -4317,14 +4335,14 @@ msgstr ""
 msgid "EPG offset in minutes"
 msgstr ""
 
-#: oldman/apps/admin/model_admin.py:266 oldman/web/auth/forms.py:107
+#: oldman/apps/admin/model_admin.py:266 oldman/web/auth/forms.py:111
 #: templates/pages/examples/config/_file_result.html:21
 #: templates/pages/examples/config/_redis_result.html:22
 #: templates/pages/examples/storage/lifecycle.html:26
 msgid "Yes"
 msgstr ""
 
-#: oldman/apps/admin/model_admin.py:266 oldman/web/auth/forms.py:108
+#: oldman/apps/admin/model_admin.py:266 oldman/web/auth/forms.py:112
 #: templates/pages/examples/config/_file_result.html:21
 #: templates/pages/examples/config/_redis_result.html:22
 #: templates/pages/examples/storage/lifecycle.html:26
@@ -4533,9 +4551,9 @@ msgstr ""
 msgid "Add"
 msgstr ""
 
+#: oldman/web/components/forms/renderers.py:55
 #: oldman/web/templates/oldman/dashboard/partials/topbar.html:96
 #: templates/pages/examples/config/redis.html:61
-#: templates/pages/examples/storage/_asset_form.html:34
 msgid "Remove"
 msgstr ""
 
@@ -4953,11 +4971,11 @@ msgstr ""
 #: frontend/packages/oldman-web/src/components/apex-chart.ts:84
 #: frontend/packages/oldman-web/src/components/apex-chart.ts:143
 #: frontend/packages/oldman-web/src/components/apex-chart.ts:290
-#: frontend/packages/oldman-web/src/components/autocomplete.ts:536
+#: frontend/packages/oldman-web/src/components/autocomplete.ts:534
 #: frontend/packages/oldman-web/src/components/feedback.ts:125
 #: frontend/packages/oldman-web/src/components/modal.ts:283
 #: frontend/packages/oldman-web/src/components/modal.ts:309
-#: frontend/packages/oldman-web/src/components/select.ts:618
+#: frontend/packages/oldman-web/src/components/select.ts:615
 #: frontend/packages/oldman-web/src/components/table-filter-form.ts:54
 #: frontend/packages/oldman-web/src/components/table.ts:262
 #: frontend/packages/oldman-web/src/components/table.ts:319
@@ -4970,8 +4988,8 @@ msgstr ""
 msgid "Loading..."
 msgstr ""
 
-#: frontend/packages/oldman-web/src/components/select.ts:737
-#: frontend/packages/oldman-web/src/core/actions/response-actions.ts:303
+#: frontend/packages/oldman-web/src/components/select.ts:734
+#: frontend/packages/oldman-web/src/core/actions/response-actions.ts:311
 #: frontend/packages/oldman-web/src/core/http/client.ts:210
 #: frontend/packages/oldman-web/src/core/http/client.ts:215
 #: frontend/packages/oldman-web/src/dashboard/index.ts:168
@@ -4982,8 +5000,8 @@ msgstr ""
 msgid "Request failed"
 msgstr ""
 
-#: frontend/packages/oldman-web/src/components/autocomplete.ts:547
-#: frontend/packages/oldman-web/src/components/select.ts:619
+#: frontend/packages/oldman-web/src/components/autocomplete.ts:545
+#: frontend/packages/oldman-web/src/components/select.ts:616
 #: frontend/packages/oldman-web/src/components/tags-input.ts:30
 #: templates/pages/examples/i18n/server.html:12
 msgid "No results found"
@@ -5244,9 +5262,9 @@ msgstr ""
 #: frontend/src/components/examples/feedback-workflow.ts:36
 #: frontend/src/components/examples/feedback-workflow.ts:47
 #: oldman/apps/admin/templates/admin/model/confirm_delete.html:19
-#: oldman/web/components/forms/base.py:26
+#: oldman/web/components/forms/base.py:27
 #: oldman/web/components/forms/layouts.py:10
-#: oldman/web/components/forms/renderers.py:20
+#: oldman/web/components/forms/renderers.py:37
 #: oldman/web/templates/oldman/auth/partials/password_form.html:25
 #: oldman/web/templates/oldman/auth/partials/user_delete_form.html:8
 #: oldman/web/templates/oldman/auth/partials/user_status_form.html:14
@@ -5835,7 +5853,7 @@ msgstr ""
 #: templates/pages/examples/session/lifecycle.html:19
 msgid ""
 "The signed cookie contains only the Session ID. Strongly typed identity "
-"data lives in Redis and works across Sanic workers."
+"data lives in Redis and works across server workers."
 msgstr ""
 
 #: templates/pages/examples/session/lifecycle.html:20
@@ -5918,42 +5936,6 @@ msgid ""
 " exists and delete results."
 msgstr ""
 
-#: templates/pages/examples/storage/_asset_form.html:16
-msgid "PNG, JPG or WebP up to 512 KiB."
-msgstr ""
-
-#: templates/pages/examples/storage/_asset_form.html:16
-msgid "TXT or PDF up to 1 MiB."
-msgstr ""
-
-#: templates/pages/examples/storage/_asset_form.html:24
-msgid "Selected preview"
-msgstr ""
-
-#: frontend/packages/oldman-web/src/components/form.ts:275
-#: oldman/web/components/forms/renderers.py:26
-#: templates/pages/examples/storage/_asset_form.html:46
-msgid "Form validation failed"
-msgstr ""
-
-#: templates/pages/examples/storage/_asset_form.html:61
-msgid "Drop the required document here or click to choose."
-msgstr ""
-
-#: templates/pages/examples/storage/_asset_form.html:62
-msgid "Drop an optional image preview here or click to choose."
-msgstr ""
-
-#: templates/pages/examples/storage/_asset_form.html:74
-msgid ""
-"Choose a temporary replacement; the database transaction will be rolled "
-"back."
-msgstr ""
-
-#: templates/pages/examples/storage/_asset_form.html:76
-msgid "Run rollback"
-msgstr ""
-
 #: templates/pages/examples/storage/api.html:6
 msgid "Fixed-prefix Storage API sequence"
 msgstr ""
@@ -5994,9 +5976,9 @@ msgstr ""
 
 #: templates/pages/examples/storage/lifecycle.html:40
 msgid ""
-"Leave a file input empty to preserve its current logical name. Uploading "
-"a replacement cleans the old file only after the database commit "
-"succeeds."
+"Leave a file input empty to preserve its current logical name, or tick "
+"Clear to remove the optional preview. Uploading a replacement or clearing"
+" cleans the old file only after the database commit succeeds."
 msgstr ""
 
 #: templates/pages/examples/storage/lifecycle.html:41
@@ -6005,6 +5987,10 @@ msgstr ""
 
 #: templates/pages/examples/storage/lifecycle.html:47
 msgid "Rollback cleanup"
+msgstr ""
+
+#: templates/pages/examples/storage/lifecycle.html:49
+msgid "Run rollback"
 msgstr ""
 
 #: templates/pages/examples/storage/lifecycle.html:53
@@ -6027,33 +6013,33 @@ msgstr ""
 msgid "Open upload example"
 msgstr ""
 
-#: templates/pages/examples/storage/upload.html:7
+#: templates/pages/examples/storage/upload.html:6
 msgid "Real ModelForm upload"
 msgstr ""
 
-#: templates/pages/examples/storage/upload.html:9
+#: templates/pages/examples/storage/upload.html:8
 msgid ""
 "The document and preview are stored independently. The database receives "
 "only the logical names returned by Storage."
 msgstr ""
 
-#: templates/pages/examples/storage/upload.html:10
+#: templates/pages/examples/storage/upload.html:9
 msgid "Upload asset"
 msgstr ""
 
-#: templates/pages/examples/storage/upload.html:16
+#: templates/pages/examples/storage/upload.html:15
 msgid "Recent assets"
 msgstr ""
 
-#: templates/pages/examples/storage/upload.html:25
+#: templates/pages/examples/storage/upload.html:24
 msgid "Upload the first asset to begin the lifecycle example."
 msgstr ""
 
-#: templates/pages/examples/storage/upload.html:31
+#: templates/pages/examples/storage/upload.html:30
 msgid "Current boundary"
 msgstr ""
 
-#: templates/pages/examples/storage/upload.html:32
+#: templates/pages/examples/storage/upload.html:31
 msgid ""
 "This Form reads each file into memory. It does not claim streaming, "
 "chunked uploads or object-storage direct upload."
@@ -6091,8 +6077,8 @@ msgstr ""
 msgid "New project"
 msgstr ""
 
-#: oldman/apps/admin/site.py:396 oldman/web/components/forms/base.py:27
-#: oldman/web/components/forms/renderers.py:21
+#: oldman/apps/admin/site.py:406 oldman/web/components/forms/base.py:28
+#: oldman/web/components/forms/renderers.py:38
 #: templates/pages/examples/tables/dynamic.html:21
 msgid "Filter"
 msgstr ""
@@ -6723,7 +6709,7 @@ msgstr ""
 msgid "Rounded button"
 msgstr ""
 
-#: oldman/web/components/forms/renderers.py:27
+#: oldman/web/components/forms/renderers.py:44
 #: templates/pages/examples/ui/buttons.html:79
 msgid "Add item"
 msgstr ""
@@ -6763,9 +6749,9 @@ msgid "Use a card for one coherent group of information or controls."
 msgstr ""
 
 #: frontend/packages/oldman-web/src/components/color-picker.ts:54
-#: oldman/apps/admin/model_admin.py:474 oldman/web/components/forms/base.py:25
+#: oldman/apps/admin/model_admin.py:474 oldman/web/components/forms/base.py:26
 #: oldman/web/components/forms/layouts.py:9
-#: oldman/web/components/forms/renderers.py:19
+#: oldman/web/components/forms/renderers.py:36
 #: templates/pages/examples/ui/cards.html:9
 #: templates/partials/match_decisions/edit_form.html:30
 msgid "Save"
@@ -7197,7 +7183,7 @@ msgstr ""
 msgid "Close Gallery"
 msgstr ""
 
-#: oldman/web/components/forms/renderers.py:32
+#: oldman/web/components/forms/renderers.py:49
 #: oldman/web/templates/oldman/messages/notifications/center_content.html:95
 #: oldman/web/templates/oldman/tables/default/pagination.html:2
 #: templates/pages/examples/ui/gallery.html:71
@@ -7208,7 +7194,7 @@ msgstr ""
 msgid "Gallery pagination"
 msgstr ""
 
-#: oldman/web/components/forms/renderers.py:33
+#: oldman/web/components/forms/renderers.py:50
 #: oldman/web/templates/oldman/messages/notifications/center_content.html:99
 #: oldman/web/templates/oldman/tables/default/pagination.html:10
 #: templates/pages/examples/ui/gallery.html:73
@@ -8015,7 +8001,7 @@ msgid "System"
 msgstr ""
 
 #: oldman/apps/roles/apps.py:15 oldman/apps/roles/models.py:34
-#: oldman/web/auth/forms.py:403
+#: oldman/web/auth/forms.py:407
 #: oldman/web/templates/oldman/dashboard/account/roles/form.html:14
 #: oldman/web/templates/oldman/dashboard/account/roles/index.html:9
 #: oldman/web/templates/oldman/dashboard/account/roles/index.html:13
@@ -8146,11 +8132,11 @@ msgid "Delete %(name)s"
 msgstr ""
 
 #: oldman/apps/admin/model_admin.py:68
-#: oldman/web/components/tables/views.py:101
+#: oldman/web/components/tables/views.py:110
 msgid "No records found."
 msgstr ""
 
-#: oldman/apps/admin/model_admin.py:201 oldman/web/auth/forms.py:280
+#: oldman/apps/admin/model_admin.py:201 oldman/web/auth/forms.py:284
 #, python-format
 msgid "%(field)s already exists"
 msgstr ""
@@ -8202,7 +8188,7 @@ msgstr ""
 msgid "Edit User"
 msgstr ""
 
-#: oldman/apps/admin/model_admin.py:498 oldman/web/auth/forms.py:175
+#: oldman/apps/admin/model_admin.py:498 oldman/web/auth/forms.py:179
 #: oldman/web/auth/tables.py:134
 msgid "Last Login"
 msgstr ""
@@ -8218,25 +8204,25 @@ msgid "User saved"
 msgstr ""
 
 #: frontend/packages/oldman-web/src/dashboard/topbar.ts:278
-#: oldman/apps/admin/model_admin.py:535 oldman/apps/admin/site.py:703
-#: oldman/apps/admin/site.py:778 oldman/apps/admin/site.py:843
+#: oldman/apps/admin/model_admin.py:535 oldman/apps/admin/site.py:727
+#: oldman/apps/admin/site.py:802 oldman/apps/admin/site.py:867
 #: oldman/web/messages/actions.py:44
 msgid "Just now"
 msgstr ""
 
-#: oldman/apps/admin/site.py:322 oldman/web/auth/user_session.py:191
+#: oldman/apps/admin/site.py:332 oldman/web/auth/user_session.py:191
 msgid "Unsupported language."
 msgstr ""
 
-#: oldman/apps/admin/site.py:515 oldman/apps/admin/site.py:559
-#: oldman/apps/admin/site.py:643 oldman/apps/admin/site.py:672
-#: oldman/apps/admin/site.py:953
+#: oldman/apps/admin/site.py:525 oldman/apps/admin/site.py:569
+#: oldman/apps/admin/site.py:653 oldman/apps/admin/site.py:683
+#: oldman/apps/admin/site.py:977
 #, python-format
 msgid "%(name)s %(id)s was not found"
 msgstr ""
 
-#: oldman/apps/admin/site.py:556 oldman/apps/admin/site.py:669
-#: oldman/apps/admin/site.py:749 oldman/apps/admin/site.py:813
+#: oldman/apps/admin/site.py:566 oldman/apps/admin/site.py:680
+#: oldman/apps/admin/site.py:773 oldman/apps/admin/site.py:837
 #: oldman/web/auth/user_management.py:245
 #: oldman/web/auth/user_management.py:293
 #: oldman/web/auth/user_management.py:340
@@ -8244,12 +8230,12 @@ msgstr ""
 msgid "User not found"
 msgstr ""
 
-#: oldman/apps/admin/site.py:695 oldman/apps/admin/site.py:698
+#: oldman/apps/admin/site.py:719 oldman/apps/admin/site.py:722
 #: oldman/web/auth/user_management.py:312
 msgid "User deleted"
 msgstr ""
 
-#: oldman/apps/admin/site.py:720 oldman/apps/admin/site.py:734
+#: oldman/apps/admin/site.py:744 oldman/apps/admin/site.py:758
 #: oldman/auth/commands.py:105 oldman/web/auth/tables.py:70
 #: oldman/web/auth/user_management.py:279
 #: oldman/web/auth/user_management.py:284 oldman/web/auth/user_session.py:91
@@ -8260,19 +8246,19 @@ msgstr ""
 msgid "Change Password"
 msgstr ""
 
-#: oldman/apps/admin/site.py:721 oldman/auth/commands.py:112
+#: oldman/apps/admin/site.py:745 oldman/auth/commands.py:112
 #: oldman/auth/commands.py:117 oldman/web/auth/modals.py:26
 #: oldman/web/auth/modals.py:43 oldman/web/auth/user_management.py:279
 msgid "User not found."
 msgstr ""
 
-#: oldman/apps/admin/site.py:770 oldman/apps/admin/site.py:773
+#: oldman/apps/admin/site.py:794 oldman/apps/admin/site.py:797
 #: oldman/auth/commands.py:121 oldman/web/auth/user_management.py:69
 #: oldman/web/auth/user_management.py:309
 msgid "Password changed"
 msgstr ""
 
-#: oldman/apps/admin/site.py:835 oldman/apps/admin/site.py:838
+#: oldman/apps/admin/site.py:859 oldman/apps/admin/site.py:862
 #: oldman/web/auth/user_management.py:310
 #: oldman/web/auth/user_management.py:311
 msgid "User status updated"
@@ -8360,16 +8346,16 @@ msgstr ""
 msgid "Check your email"
 msgstr ""
 
-#: oldman/apps/roles/forms.py:63
+#: oldman/apps/roles/forms.py:62
 #: oldman/web/templates/oldman/auth/user_session_content.html:7
 msgid "Permissions"
 msgstr ""
 
-#: oldman/apps/roles/forms.py:89
+#: oldman/apps/roles/forms.py:88
 msgid "A role with this name already exists"
 msgstr ""
 
-#: oldman/apps/roles/forms.py:109
+#: oldman/apps/roles/forms.py:108
 #, python-format
 msgid "You can only grant permissions you hold: %(permissions)s"
 msgstr ""
@@ -8472,7 +8458,7 @@ msgstr ""
 msgid "Create Superuser"
 msgstr ""
 
-#: oldman/auth/commands.py:85 oldman/web/auth/forms.py:251
+#: oldman/auth/commands.py:85 oldman/web/auth/forms.py:255
 msgid "Username already exists"
 msgstr ""
 
@@ -8480,7 +8466,7 @@ msgstr ""
 msgid "User updated"
 msgstr ""
 
-#: oldman/auth/services.py:206 oldman/web/auth/forms.py:295
+#: oldman/auth/services.py:206 oldman/web/auth/forms.py:299
 msgid "cannot disable current user"
 msgstr ""
 
@@ -9485,19 +9471,19 @@ msgid ""
 "record ownership?"
 msgstr ""
 
-#: oldman/runtime/base.py:165
+#: oldman/runtime/base.py:169
 msgid "Start service."
 msgstr ""
 
-#: oldman/runtime/base.py:166
+#: oldman/runtime/base.py:170
 msgid "Stop service."
 msgstr ""
 
-#: oldman/runtime/base.py:167
+#: oldman/runtime/base.py:171
 msgid "Restart service."
 msgstr ""
 
-#: oldman/web/auth/decorators.py:206 oldman/web/http.py:66
+#: oldman/web/auth/decorators.py:206 oldman/web/http.py:77
 #: oldman/web/sse/extension.py:226
 msgid "Authentication required"
 msgstr ""
@@ -9510,72 +9496,72 @@ msgstr ""
 msgid "Superuser permission required"
 msgstr ""
 
-#: oldman/web/auth/forms.py:35
+#: oldman/web/auth/forms.py:39
 msgid "Password must be 8-128 characters and include letters and numbers"
 msgstr ""
 
-#: oldman/web/auth/forms.py:43
+#: oldman/web/auth/forms.py:47
 msgid "New Password"
 msgstr ""
 
-#: oldman/web/auth/forms.py:58 oldman/web/auth/forms.py:444
+#: oldman/web/auth/forms.py:62 oldman/web/auth/forms.py:448
 msgid "Confirm Password"
 msgstr ""
 
-#: oldman/web/auth/forms.py:76 oldman/web/auth/forms.py:301
+#: oldman/web/auth/forms.py:80 oldman/web/auth/forms.py:305
 msgid "Passwords do not match"
 msgstr ""
 
-#: oldman/web/auth/forms.py:89
+#: oldman/web/auth/forms.py:93
 msgid "Current Password"
 msgstr ""
 
-#: oldman/web/auth/forms.py:123
+#: oldman/web/auth/forms.py:127
 msgid "Enter username"
 msgstr ""
 
-#: oldman/web/auth/forms.py:134
+#: oldman/web/auth/forms.py:138
 msgid "Enter password"
 msgstr ""
 
-#: oldman/web/auth/forms.py:137
+#: oldman/web/auth/forms.py:141
 msgid "Remember me"
 msgstr ""
 
-#: oldman/web/auth/forms.py:145
+#: oldman/web/auth/forms.py:149
 msgid "Search username, email, display name"
 msgstr ""
 
-#: oldman/web/auth/forms.py:151
+#: oldman/web/auth/forms.py:155
 msgid "Last Login From"
 msgstr ""
 
-#: oldman/web/auth/forms.py:157
+#: oldman/web/auth/forms.py:161
 msgid "Last Login To"
 msgstr ""
 
-#: oldman/web/auth/forms.py:240
+#: oldman/web/auth/forms.py:244
 #, python-format
 msgid "You can only give roles whose permissions you hold: %(roles)s"
 msgstr ""
 
-#: oldman/web/auth/forms.py:265
+#: oldman/web/auth/forms.py:269
 msgid "Email already exists"
 msgstr ""
 
-#: oldman/web/auth/forms.py:297
+#: oldman/web/auth/forms.py:301
 msgid "cannot remove current user staff access"
 msgstr ""
 
-#: oldman/web/auth/forms.py:299
+#: oldman/web/auth/forms.py:303
 msgid "cannot remove current user superuser access"
 msgstr ""
 
-#: oldman/web/auth/forms.py:400
+#: oldman/web/auth/forms.py:404
 msgid "Staff member; can sign in to the Admin"
 msgstr ""
 
-#: oldman/web/auth/forms.py:401
+#: oldman/web/auth/forms.py:405
 msgid "Has every permission"
 msgstr ""
 
@@ -9710,129 +9696,309 @@ msgstr ""
 msgid "The refresh token store is unavailable"
 msgstr ""
 
-#: oldman/web/components/charts/request.py:39
+#: oldman/web/components/charts/request.py:44
 #, python-format
 msgid "Unknown chart range: %(range)s"
 msgstr ""
 
-#: oldman/web/components/charts/views.py:94
+#: oldman/web/components/charts/views.py:108
 #, python-format
 msgid "Unknown chart filter: %(name)s"
 msgstr ""
 
-#: oldman/web/components/charts/views.py:101
+#: oldman/web/components/charts/views.py:118
 #, python-format
 msgid "Invalid chart parameter: %(name)s"
 msgstr ""
 
-#: oldman/web/components/forms/fields.py:58
+#: oldman/web/components/forms/fields.py:88
 msgid "Enter a valid email address"
 msgstr ""
 
-#: oldman/web/components/forms/fields.py:88
+#: oldman/web/components/forms/fields.py:127
 msgid "Not a valid color value."
 msgstr ""
 
-#: oldman/web/components/forms/fields.py:184
+#: oldman/web/components/forms/fields.py:257
 #, python-format
 msgid "This field accepts at most %(max)d entries."
 msgstr ""
 
-#: oldman/web/components/forms/fields.py:198
-#: oldman/web/components/forms/fields.py:239
+#: oldman/web/components/forms/fields.py:274
+#: oldman/web/components/forms/fields.py:323
 msgid "This field must contain JSON-compatible scalar values."
 msgstr ""
 
-#: oldman/web/components/forms/fields.py:231
+#: oldman/web/components/forms/fields.py:315
 msgid "Stored JSON value is invalid."
 msgstr ""
 
-#: oldman/web/components/forms/fields.py:234
+#: oldman/web/components/forms/fields.py:318
 msgid "Stored JSON value must be a list."
 msgstr ""
 
-#: oldman/web/components/forms/fields.py:251
+#: oldman/web/components/forms/fields.py:335
 msgid "This field contains an invalid item index."
 msgstr ""
 
-#: oldman/web/components/forms/fields.py:283
+#: oldman/web/components/forms/fields.py:399
+msgid "Please either submit a file or check the clear checkbox, not both."
+msgstr ""
+
+#: oldman/web/components/forms/fields.py:422
 msgid "File is too large."
 msgstr ""
 
-#: oldman/web/components/forms/fields.py:313
+#: oldman/web/components/forms/fields.py:455
 msgid "File extension is not allowed."
 msgstr ""
 
-#: oldman/web/components/forms/fields.py:363
-#: oldman/web/components/forms/fields.py:443
+#: oldman/web/components/forms/_core/fields/choices.py:165
+#: oldman/web/components/forms/fields.py:531
+#: oldman/web/components/forms/fields.py:611
 msgid "Not a valid choice."
 msgstr ""
 
-#: oldman/web/components/forms/models.py:319
+#: oldman/web/components/forms/_core/validators.py:280
+#: oldman/web/components/forms/_core/validators.py:310
+#: oldman/web/components/forms/models.py:352
 msgid "This field is required."
 msgstr ""
 
-#: oldman/web/components/forms/renderers.py:22
+#: oldman/web/components/forms/renderers.py:39
 msgid "More filters"
 msgstr ""
 
-#: oldman/web/components/forms/renderers.py:23
+#: oldman/web/components/forms/renderers.py:40
 msgid "Reset"
 msgstr ""
 
-#: oldman/web/components/forms/renderers.py:24
+#: oldman/web/components/forms/renderers.py:41
 msgid "Show password"
 msgstr ""
 
-#: oldman/web/components/forms/renderers.py:25
+#: oldman/web/components/forms/renderers.py:42
 msgid "Hide password"
 msgstr ""
 
-#: oldman/web/components/forms/renderers.py:28
+#: frontend/packages/oldman-web/src/components/form.ts:275
+#: oldman/web/components/forms/renderers.py:43
+msgid "Form validation failed"
+msgstr ""
+
+#: oldman/web/components/forms/renderers.py:45
 msgid "Remove item"
 msgstr ""
 
-#: oldman/web/components/forms/renderers.py:29
+#: oldman/web/components/forms/renderers.py:46
 msgid "Move item up"
 msgstr ""
 
-#: oldman/web/components/forms/renderers.py:30
+#: oldman/web/components/forms/renderers.py:47
 msgid "Move item down"
 msgstr ""
 
-#: oldman/web/components/forms/renderers.py:31
+#: oldman/web/components/forms/renderers.py:48
 msgid "Form steps"
 msgstr ""
 
-#: oldman/web/components/forms/widgets.py:19
+#: oldman/web/components/forms/renderers.py:51
+msgid "Drop a file here or click to choose."
+msgstr ""
+
+#: oldman/web/components/forms/renderers.py:52
+msgid "Drop files here or click to choose."
+msgstr ""
+
+#: oldman/web/components/forms/renderers.py:53
+#, python-format
+msgid "%(types)s up to %(size)s"
+msgstr ""
+
+#: oldman/web/components/forms/renderers.py:54
+#, python-format
+msgid "Up to %(size)s"
+msgstr ""
+
+#: oldman/web/components/forms/renderers.py:56
+msgid "Current file"
+msgstr ""
+
+#: oldman/web/components/forms/renderers.py:57
+msgid "Clear"
+msgstr ""
+
+#: oldman/web/components/forms/widgets.py:52
 msgid "Decrease value"
 msgstr ""
 
-#: oldman/web/components/forms/widgets.py:20
+#: oldman/web/components/forms/widgets.py:53
 msgid "Increase value"
 msgstr ""
 
 #: frontend/packages/oldman-web/src/components/color-picker.ts:53
-#: oldman/web/components/forms/widgets.py:21
+#: oldman/web/components/forms/widgets.py:54
 msgid "Choose color"
 msgstr ""
 
-#: oldman/web/components/selects/providers.py:101
+#: oldman/web/components/forms/_core/validators.py:89
+#, python-format
+msgid "Invalid field name '%s'."
+msgstr ""
+
+#: oldman/web/components/forms/_core/validators.py:99
+#, python-format
+msgid "Field must be equal to %(other_name)s."
+msgstr ""
+
+#: oldman/web/components/forms/_core/validators.py:144
+#, python-format
+msgid "Field must be at least %(min)d character long."
+msgid_plural "Field must be at least %(min)d characters long."
+msgstr[0] ""
+msgstr[1] ""
+
+#: oldman/web/components/forms/_core/validators.py:150
+#, python-format
+msgid "Field cannot be longer than %(max)d character."
+msgid_plural "Field cannot be longer than %(max)d characters."
+msgstr[0] ""
+msgstr[1] ""
+
+#: oldman/web/components/forms/_core/validators.py:156
+#, python-format
+msgid "Field must be exactly %(max)d character long."
+msgid_plural "Field must be exactly %(max)d characters long."
+msgstr[0] ""
+msgstr[1] ""
+
+#: oldman/web/components/forms/_core/validators.py:161
+#, python-format
+msgid "Field must be between %(min)d and %(max)d characters long."
+msgstr ""
+
+#: oldman/web/components/forms/_core/validators.py:207
+#, python-format
+msgid "Number must be at least %(min)s."
+msgstr ""
+
+#: oldman/web/components/forms/_core/validators.py:210
+#, python-format
+msgid "Number must be at most %(max)s."
+msgstr ""
+
+#: oldman/web/components/forms/_core/validators.py:213
+#, python-format
+msgid "Number must be between %(min)s and %(max)s."
+msgstr ""
+
+#: oldman/web/components/forms/_core/validators.py:345
+msgid "Invalid input."
+msgstr ""
+
+#: oldman/web/components/forms/_core/validators.py:407
+msgid "Invalid email address."
+msgstr ""
+
+#: oldman/web/components/forms/_core/validators.py:441
+msgid "Invalid IP address."
+msgstr ""
+
+#: oldman/web/components/forms/_core/validators.py:484
+msgid "Invalid Mac address."
+msgstr ""
+
+#: oldman/web/components/forms/_core/validators.py:519
+msgid "Invalid URL."
+msgstr ""
+
+#: oldman/web/components/forms/_core/validators.py:540
+msgid "Invalid UUID."
+msgstr ""
+
+#: oldman/web/components/forms/_core/validators.py:574
+#, python-format
+msgid "Invalid value, must be one of: %(values)s."
+msgstr ""
+
+#: oldman/web/components/forms/_core/validators.py:610
+#, python-format
+msgid "Invalid value, can't be any of: %(values)s."
+msgstr ""
+
+#: oldman/web/components/forms/_core/validators.py:681
+msgid "This field cannot be edited."
+msgstr ""
+
+#: oldman/web/components/forms/_core/validators.py:696
+msgid "This field is disabled and cannot have a value."
+msgstr ""
+
+#: oldman/web/components/forms/_core/fields/choices.py:152
+msgid "Invalid Choice: could not coerce."
+msgstr ""
+
+#: oldman/web/components/forms/_core/fields/choices.py:159
+#: oldman/web/components/forms/_core/fields/choices.py:209
+msgid "Choices cannot be None."
+msgstr ""
+
+#: oldman/web/components/forms/_core/fields/choices.py:202
+msgid "Invalid choice(s): one or more data inputs could not be coerced."
+msgstr ""
+
+#: oldman/web/components/forms/_core/fields/choices.py:216
+#, python-format
+msgid "'%(value)s' is not a valid choice for this field."
+msgid_plural "'%(value)s' are not valid choices for this field."
+msgstr[0] ""
+msgstr[1] ""
+
+#: oldman/web/components/forms/_core/fields/datetime.py:55
+msgid "Not a valid datetime value."
+msgstr ""
+
+#: oldman/web/components/forms/_core/fields/datetime.py:81
+msgid "Not a valid date value."
+msgstr ""
+
+#: oldman/web/components/forms/_core/fields/datetime.py:107
+msgid "Not a valid time value."
+msgstr ""
+
+#: oldman/web/components/forms/_core/fields/datetime.py:150
+msgid "Not a valid week value."
+msgstr ""
+
+#: oldman/web/components/forms/_core/fields/numeric.py:97
+#: oldman/web/components/forms/_core/fields/numeric.py:107
+msgid "Not a valid integer value."
+msgstr ""
+
+#: oldman/web/components/forms/_core/fields/numeric.py:179
+msgid "Not a valid decimal value."
+msgstr ""
+
+#: oldman/web/components/forms/_core/fields/numeric.py:208
+msgid "Not a valid float value."
+msgstr ""
+
+#: oldman/web/components/selects/providers.py:128
 #, python-format
 msgid "Unexpected dependent field: %(name)s"
 msgstr ""
 
-#: oldman/web/components/selects/providers.py:277
+#: oldman/web/components/selects/providers.py:349
 #, python-format
 msgid "Invalid integer parameter: %(name)s"
 msgstr ""
 
-#: oldman/web/components/selects/providers.py:279
+#: oldman/web/components/selects/providers.py:351
 #, python-format
 msgid "Invalid positive integer parameter: %(name)s"
 msgstr ""
 
-#: oldman/web/components/selects/providers.py:281
+#: oldman/web/components/selects/providers.py:353
 #, python-format
 msgid "Parameter exceeds maximum: %(name)s"
 msgstr ""
@@ -9856,33 +10022,33 @@ msgid "Invalid %(label)s filter"
 msgstr ""
 
 #: frontend/packages/oldman-web/src/components/table.ts:406
-#: oldman/web/components/tables/views.py:104
+#: oldman/web/components/tables/views.py:113
 msgid "No matching records"
 msgstr ""
 
-#: oldman/web/components/tables/views.py:105
+#: oldman/web/components/tables/views.py:114
 msgid "Adjust or reset the filters to see more records."
 msgstr ""
 
-#: oldman/web/components/tables/views.py:176
+#: oldman/web/components/tables/views.py:197
 msgid "Invalid table pagination parameter"
 msgstr ""
 
-#: oldman/web/components/tables/views.py:199
+#: oldman/web/components/tables/views.py:223
 msgid "Unsupported table export format"
 msgstr ""
 
-#: oldman/web/components/tables/views.py:267
+#: oldman/web/components/tables/views.py:305
 #, python-format
 msgid "Unknown table filter: %(name)s"
 msgstr ""
 
-#: oldman/web/components/tables/views.py:307
+#: oldman/web/components/tables/views.py:348
 #, python-format
 msgid "Unknown table sort: %(name)s"
 msgstr ""
 
-#: oldman/web/components/tables/views.py:309
+#: oldman/web/components/tables/views.py:350
 #, python-format
 msgid "Table column is not sortable: %(name)s"
 msgstr ""
@@ -10437,8 +10603,8 @@ msgstr ""
 msgid "File is too large"
 msgstr ""
 
-#: frontend/packages/oldman-web/src/components/autocomplete.ts:400
-#: frontend/packages/oldman-web/src/components/select.ts:563
+#: frontend/packages/oldman-web/src/components/autocomplete.ts:398
+#: frontend/packages/oldman-web/src/components/select.ts:560
 msgid "Load more"
 msgstr ""
 
@@ -10446,34 +10612,34 @@ msgstr ""
 msgid "No chart data"
 msgstr ""
 
-#: frontend/packages/oldman-web/src/components/select.ts:620
+#: frontend/packages/oldman-web/src/components/select.ts:617
 #: frontend/packages/oldman-web/src/components/tags-input.ts:31
 msgid "No choices available"
 msgstr ""
 
-#: frontend/packages/oldman-web/src/components/select.ts:622
+#: frontend/packages/oldman-web/src/components/select.ts:619
 #: frontend/packages/oldman-web/src/components/tags-input.ts:33
 msgid "Only unique values can be added"
 msgstr ""
 
-#: frontend/packages/oldman-web/src/components/select.ts:623
+#: frontend/packages/oldman-web/src/components/select.ts:620
 #: frontend/packages/oldman-web/src/components/tags-input.ts:34
 msgid "Only values matching specific conditions can be added"
 msgstr ""
 
-#: frontend/packages/oldman-web/src/components/select.ts:624
+#: frontend/packages/oldman-web/src/components/select.ts:621
 #: frontend/packages/oldman-web/src/components/tags-input.ts:35
 #, python-brace-format
 msgid "Press Enter to add \"{value}\""
 msgstr ""
 
-#: frontend/packages/oldman-web/src/components/select.ts:621
+#: frontend/packages/oldman-web/src/components/select.ts:618
 #: frontend/packages/oldman-web/src/components/tags-input.ts:32
 msgid "Press to select"
 msgstr ""
 
-#: frontend/packages/oldman-web/src/components/autocomplete.ts:400
-#: frontend/packages/oldman-web/src/components/select.ts:563
+#: frontend/packages/oldman-web/src/components/autocomplete.ts:398
+#: frontend/packages/oldman-web/src/components/select.ts:560
 msgid "Retry"
 msgstr ""
 
@@ -10489,7 +10655,7 @@ msgstr ""
 msgid "Showing"
 msgstr ""
 
-#: frontend/packages/oldman-web/src/components/select.ts:648
+#: frontend/packages/oldman-web/src/components/select.ts:645
 msgid "This is a placeholder set in the config"
 msgstr ""
 
@@ -10510,7 +10676,7 @@ msgstr ""
 msgid "{count} selected"
 msgstr ""
 
-#: frontend/packages/oldman-web/src/components/select.ts:625
+#: frontend/packages/oldman-web/src/components/select.ts:622
 #: frontend/packages/oldman-web/src/components/tags-input.ts:36
 #, python-brace-format
 msgid "{count} value can be added"

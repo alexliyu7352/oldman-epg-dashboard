@@ -6,7 +6,7 @@ from typing import Any
 
 from oldman.db import db_manager
 from oldman.i18n import gettext_lazy as _
-from oldman.web import NotFound, router
+from oldman.web import router
 from oldman.web.api import (
     CloseModalAction,
     ReplaceHtmlAction,
@@ -16,11 +16,11 @@ from oldman.web.api import (
     modal_response,
 )
 from oldman.web.auth import login_required
-from oldman.web.request import Request
-from oldman.web.response import html_response, json_response
 from oldman.web.security.csrf import add_csrf_token, csrf_protect
 from oldman.web.shortcuts import get_object_or_404
 from oldman.web.template import render_fragment, render_template
+from oldman_server import NotFound, Request, json
+from oldman_server import html as html_response
 
 from apps.examples import services
 from apps.examples.forms import FORM_PAGE_FORMS, ContainerExampleForm, StreamProfileForm
@@ -192,7 +192,7 @@ async def example_stream_profile_update(request: Request, profile_id: int):
         profile = await get_object_or_404(session, ExampleStreamProfile, profile_id, message="Stream profile was not found")
         form = StreamProfileForm.from_request(request, instance=profile, session=session, prefix="edit")
         if not await form.validate():
-            return json_response(form.to_api_response().to_dict(), status=200)
+            return json(form.to_api_response().to_dict(), status=200)
         saved = await form.save(commit=True, session=session)
         replacement = await StreamProfileForm(request=request, instance=saved, prefix="edit").render(
             action=f"/examples/forms/json-list/{profile_id}/edit",
@@ -224,7 +224,7 @@ async def example_form_container_modal_submit(request: Request):
     """Validate the remote Modal's ordinary Form with the shared JSON protocol."""
     form = ContainerExampleForm.from_request(request, prefix="modal")
     if not await form.validate():
-        return json_response(form.to_api_response().to_dict(), status=200)
+        return json(form.to_api_response().to_dict(), status=200)
     return feedback_response(_("Modal form submitted."), actions=[CloseModalAction()])
 
 
@@ -248,7 +248,7 @@ def _form_card(form: Any, page: str, mode: str, title: object) -> dict[str, Any]
     """Return one template-ready ordinary Form example."""
     return {
         "action": f"/examples/forms/{page}/submit/{mode}",
-        "description": _("The server validates the same WTForms declaration used to render these controls."),
+        "description": _("The server validates the same form declaration used to render these controls."),
         "form": form,
         "mode": mode,
         "submit_label": _("Submit example"),

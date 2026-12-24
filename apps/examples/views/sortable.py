@@ -7,10 +7,10 @@ from oldman.i18n import gettext_lazy as _
 from oldman.web import router
 from oldman.web.api import ApiErrorCode, DefaultApiResponse, FeedbackAction, HtmlSwap, ReplaceHtmlAction
 from oldman.web.auth import login_required
-from oldman.web.request import Request
 from oldman.web.response import api_response
 from oldman.web.security.csrf import csrf_protect
 from oldman.web.template import render_fragment, render_template
+from oldman_server import Request
 
 from apps.examples import services
 

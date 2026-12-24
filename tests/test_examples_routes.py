@@ -16,6 +16,7 @@ from apps.examples.session import DashboardSessionData
 from oldman.web.session import Session
 from oldman.conf.schemas import AuthConfig
 from oldman.web.authentication import Authentication, RequestUser, record_authentication, session_authentication
+from oldman.web.template import app_template_environment
 from tests.test_web_app import create_test_app
 
 
@@ -134,7 +135,7 @@ class ExampleRouteTests(unittest.TestCase):
         staff = RequestUser(id=1, username="admin", is_staff=True, is_superuser=True)
         request = SimpleNamespace(app=self.app, path="/examples", ctx=SimpleNamespace(user=staff))
         sidebar = asyncio.run(
-            self.app.ext.environment.get_template("partials/sidebar.html").render_async(
+            app_template_environment(self.app).get_template("partials/sidebar.html").render_async(
                 request=request, active_page="", active_section=""
             )
         )

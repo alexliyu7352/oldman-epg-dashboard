@@ -3,11 +3,10 @@
 from __future__ import annotations
 
 from oldman.i18n import gettext_lazy as _
-from oldman.web import NotFound, router
+from oldman.web import router
 from oldman.web.auth import login_required
-from oldman.web.request import Request
-from oldman.web.response import redirect_response
 from oldman.web.template import render_template
+from oldman_server import NotFound, Request, redirect
 
 EXAMPLE_SECTIONS: dict[str, dict[str, object]] = {
     "communication": {
@@ -191,7 +190,7 @@ EXAMPLE_SECTIONS: dict[str, dict[str, object]] = {
 @login_required()
 async def examples_index(request: Request):
     """Open the first concrete example page."""
-    return redirect_response("/examples/tables/static")
+    return redirect("/examples/tables/static")
 
 
 @router.get("/examples/plugins", name="examples_plugins")

@@ -4,18 +4,18 @@ from __future__ import annotations
 
 import inspect
 import json
+import unittest
 from collections.abc import Callable
 from types import SimpleNamespace
 from typing import cast
-import unittest
 from unittest.mock import AsyncMock, patch
 
 from nats.errors import NoRespondersError
+from oldman.conf import settings
+from oldman_server import NotFound
 
 from apps.examples.forms import CommunicationProjectForm
 from apps.examples.nats_messages import ObservationReply, ProjectStatusReply
-from oldman.conf import settings
-from oldman.web import NotFound
 
 
 class CommunicationViewTest(unittest.IsolatedAsyncioTestCase):
@@ -32,7 +32,7 @@ class CommunicationViewTest(unittest.IsolatedAsyncioTestCase):
         cls.views = communication
 
     def request(self, form=None):
-        """The undecorated view receives the same mapping expected by SanicFormData."""
+        """The undecorated view receives the same mapping expected by RequestFormData."""
         return SimpleNamespace(app=self.app, method="POST", form=form or {}, files={}, ctx=SimpleNamespace(csrf_token="test-token"))
 
     async def test_choices_reject_empty_removed_and_arbitrary_peers(self):

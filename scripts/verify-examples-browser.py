@@ -1098,6 +1098,33 @@ def assert_storage_lifecycle(
         return
     asset_id = initial["assetId"]
 
+    current = client.evaluate(
+        r"""
+(() => {
+  const failures = [];
+  const form = document.querySelector("[data-example-asset-edit] form[data-om-form]");
+  if (!form) return { failures: ["asset edit Form is missing"] };
+  const field = (name) => form.querySelector(`[data-om-form-field-name='${name}']`);
+  const shown = (name) => field(name)?.querySelector("[data-om-upload-current] .om-upload-current-name")?.textContent?.trim() || "";
+  const states = Object.fromEntries(Array.from(document.querySelectorAll("[data-asset-file-state]")).map((state) => [
+    state.dataset.assetFileState,
+    state.querySelector("[data-asset-logical-name]")?.textContent?.trim() || ""
+  ]));
+  for (const name of ["document_path", "preview_path"]) {
+    if (shown(name) !== states[name]) failures.push(`${name} edit field does not show the stored file`);
+  }
+  if (!field("preview_path")?.querySelector("a.om-upload-current-name[href^='/media/']")) failures.push("stored preview is not linked to its media URL");
+  if (!field("preview_path")?.querySelector("input[type='checkbox'][name='preview_path-clear']")) failures.push("optional preview offers no Clear checkbox");
+  if (field("document_path")?.querySelector("input[name='document_path-clear']")) failures.push("required document offers a Clear checkbox");
+  return { failures };
+})()
+""",
+        timeout=5.0,
+    )
+    result.pageErrors.extend(
+        f"Storage current files: {failure}" for failure in support.assertion_failures(current)
+    )
+
     preserved = client.evaluate(
         r"""
 (() => {
@@ -1125,6 +1152,7 @@ def assert_storage_lifecycle(
         r"""
 (() => ({
   failures: [],
+  saved: Array.from(document.querySelectorAll("a")).some((link) => link.textContent?.trim() === "Browser Storage Asset Preserved"),
   paths: Object.fromEntries(Array.from(document.querySelectorAll("[data-asset-file-state]")).map((state) => [
     state.dataset.assetFileState,
     state.querySelector("[data-asset-logical-name]")?.textContent?.trim() || ""
@@ -1134,6 +1162,9 @@ def assert_storage_lifecycle(
         timeout=5.0,
     )
     initial_paths = {name: value["path"] for name, value in initial["files"].items()}
+    # Unchanged paths alone also pass when the save failed; the new name shows that it went through.
+    if not after_preserve.get("saved"):
+        result.pageErrors.append("Storage preserve: saving with empty file inputs did not go through")
     if after_preserve.get("paths") != initial_paths:
         result.pageErrors.append(
             "Storage preserve: empty file inputs changed stored logical names"
@@ -1269,6 +1300,59 @@ def assert_storage_lifecycle(
     )
     if after_clear.get("exists") != "false":
         result.pageErrors.append("Storage clear: optional preview still exists")
+
+    reuploaded = client.evaluate(
+        r"""
+(() => {
+  const form = document.querySelector("[data-example-asset-edit] form[data-om-form]");
+  const root = form?.querySelector("[data-om-form-field-name='preview_path'] [data-om-component='upload']");
+  if (!form || !root) return { failures: ["asset edit preview Upload is missing"] };
+  const transfer = new DataTransfer();
+  transfer.items.add(new File([Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="), (value) => value.charCodeAt(0))], "again.png", { type: "image/png" }));
+  root.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: transfer }));
+  form.requestSubmit();
+  return { failures: [] };
+})()
+""",
+        timeout=5.0,
+    )
+    result.pageErrors.extend(
+        f"Storage clear checkbox: {failure}" for failure in support.assertion_failures(reuploaded)
+    )
+    client.pump(1.5)
+    support.navigate(
+        client,
+        urllib.parse.urljoin(base_url, f"/examples/storage/lifecycle?asset={asset_id}"),
+    )
+    ticked = client.evaluate(
+        r"""
+(() => {
+  const form = document.querySelector("[data-example-asset-edit] form[data-om-form]");
+  const exists = document.querySelector("[data-asset-file-state='preview_path']")?.dataset.storageExists || "";
+  const checkbox = form?.querySelector("input[type='checkbox'][name='preview_path-clear']");
+  if (exists !== "true") return { failures: ["the preview uploaded again is missing"] };
+  if (!form || !checkbox) return { failures: ["the preview uploaded again offers no Clear checkbox"] };
+  checkbox.click();
+  form.requestSubmit();
+  return { failures: [] };
+})()
+""",
+        timeout=5.0,
+    )
+    result.pageErrors.extend(
+        f"Storage clear checkbox: {failure}" for failure in support.assertion_failures(ticked)
+    )
+    client.pump(1.5)
+    support.navigate(
+        client,
+        urllib.parse.urljoin(base_url, f"/examples/storage/lifecycle?asset={asset_id}"),
+    )
+    after_checkbox = client.evaluate(
+        "document.querySelector(\"[data-asset-file-state='preview_path']\")?.dataset.storageExists || ''",
+        timeout=5.0,
+    )
+    if after_checkbox != "false":
+        result.pageErrors.append("Storage clear checkbox: the preview is still stored")
 
     deleted = client.evaluate(
         r"""

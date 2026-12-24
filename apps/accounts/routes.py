@@ -10,18 +10,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from config.settings import settings
 from oldman.apps.roles.management import RoleManagementFlow
 from oldman.web.auth import AccountFlow, LoginFlow, PasswordResetFlow, UserManagementFlow
 
+from config.settings import settings
+
 if TYPE_CHECKING:
     from oldman.web.messages.notifications import NotificationRoutes
-    from oldman.web.routing import WebApp
+    from oldman_server import OldmanServer
 
 ACCOUNT_TEMPLATES = "oldman/dashboard/account"
 
 
-def install_account_pages(app: WebApp, *, notification_routes: NotificationRoutes) -> None:
+def install_account_pages(app: OldmanServer, *, notification_routes: NotificationRoutes) -> None:
     """Register the account pages on `app`; the service calls this from init()."""
     account = settings.web.account
     LoginFlow(

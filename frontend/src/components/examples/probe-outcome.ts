@@ -7,7 +7,7 @@ export interface ProbeOutcome {
 }
 
 /**
- * 被拒请求的原因。错误响应可能是框架的 JSON（`message`）、Sanic 的错误体（`description`），也可能是
+ * 被拒请求的原因。错误响应可能是框架的 JSON（`message`）、服务器的错误体（`description`），也可能是
  * 错误页，三种都要能读出点东西；都没有时用 `fallback`。
  */
 export async function responseReason(response: Response, fallback: string): Promise<string> {

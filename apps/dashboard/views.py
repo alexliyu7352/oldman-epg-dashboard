@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from oldman.web import router
 from oldman.web.auth import login_required
-from oldman.web.request import Request
 from oldman.web.template import render_template
+from oldman_server import Request
 
 from .chart_views import DashboardFeedStatusChart, DashboardLogoQualityChart, DashboardProgrammeTrendChart
 from .services import dashboard_notifications, dashboard_stats

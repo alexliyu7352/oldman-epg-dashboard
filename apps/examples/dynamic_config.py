@@ -1,8 +1,8 @@
 """Dynamic configuration examples: a typed YAML file through YamlStore, typed Redis values through RedisStore and a Redis set.
 
 Each store is one instance per process, built on first use: the file path and the Redis alias come from settings,
-and ``update()`` queues only within one instance. The demo keeps its Redis values under the CACHE alias because it
-has no DEFAULT alias; a production service keeps runtime configuration in a Redis that does not evict keys.
+and ``update()`` queues only within one instance. The demo keeps its Redis values under the CACHE alias
+(``REDIS_ALIAS``); a production service keeps runtime configuration in a Redis that does not evict keys.
 """
 
 from __future__ import annotations

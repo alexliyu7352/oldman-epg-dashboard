@@ -6,16 +6,15 @@ from typing import Any
 
 from oldman.db import db_manager
 from oldman.i18n import gettext_lazy as _
-from oldman.web import NotFound, router
+from oldman.web import router
 from oldman.web.api import ReplaceHtmlAction, feedback_response
 from oldman.web.auth import login_required
 from oldman.web.components.selects import SelectProviderView
-from oldman.web.request import Request
-from oldman.web.response import json_response
 from oldman.web.security import WebSecurityPurpose, configured_web_security_key
 from oldman.web.security.csrf import add_csrf_token, csrf_protect
 from oldman.web.shortcuts import get_object_or_404
 from oldman.web.template import render_template
+from oldman_server import NotFound, Request, json
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
@@ -132,7 +131,7 @@ async def _update_logo(request: Request, profile_id: int, *, mode: str):
             select_secret_key=SELECT_BINDING_SECRET,
         )
         if not await form.validate():
-            return json_response(form.to_api_response().to_dict())
+            return json(form.to_api_response().to_dict())
         saved = await form.save(commit=True, session=session)
         logo = await session.get(ExampleLogo, saved.logo_id)
         replacement = form_class(

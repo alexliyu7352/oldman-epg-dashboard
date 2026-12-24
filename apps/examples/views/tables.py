@@ -11,12 +11,11 @@ from oldman.web import router
 from oldman.web.api import modal_response, modal_success_response
 from oldman.web.auth import login_required, require_perm
 from oldman.web.components.tables import TableResult
-from oldman.web.request import Request
-from oldman.web.response import json_response
 from oldman.web.security.csrf import add_csrf_token, csrf_protect
 from oldman.web.shortcuts import get_object_or_404
 from oldman.web.sse import SSEQueueMode, SSEStream, sse
 from oldman.web.template import render_fragment, render_template
+from oldman_server import Request, json
 
 from apps.examples import services
 from apps.examples.forms import ExampleProjectFilterForm, ExampleProjectForm
@@ -126,7 +125,7 @@ async def example_project_create(request: Request):
     async with db_manager.get_session() as session:
         form = ExampleProjectForm.from_request(request, session=session)
         if not await form.validate():
-            return json_response(form.to_api_response().to_dict())
+            return json(form.to_api_response().to_dict())
         await form.save(commit=True, session=session)
     return modal_success_response(_("Project created."), table_target="#example-projects-table")
 
@@ -159,7 +158,7 @@ async def example_project_update(request: Request, project_id: int):
         project = await get_object_or_404(session, ExampleProject, project_id, message="Example project was not found")
         form = ExampleProjectForm.from_request(request, instance=project, session=session)
         if not await form.validate():
-            return json_response(form.to_api_response().to_dict())
+            return json(form.to_api_response().to_dict())
         await form.save(commit=True, session=session)
     return modal_success_response(_("Project saved."), table_target="#example-projects-table")
 

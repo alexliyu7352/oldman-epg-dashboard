@@ -8,10 +8,10 @@ from oldman.web.api import ApiErrorCode, DefaultApiResponse
 from oldman.web.auth import login_required
 from oldman.web.messages import MessageFormat, MessageLevel
 from oldman.web.messages.notifications import NotificationPresentation, notifications
-from oldman.web.request import Request
 from oldman.web.response import api_response
 from oldman.web.security.csrf import add_csrf_token, csrf_protect
 from oldman.web.template import render_template
+from oldman_server import Request
 
 from . import EXAMPLE_SECTIONS, _render_example
 

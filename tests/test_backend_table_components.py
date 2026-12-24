@@ -12,7 +12,7 @@ from typing import Any, cast
 from unittest.mock import AsyncMock, patch
 
 from apps.epg_admin.models import CatalogFeed, CatalogLogoAsset, CatalogMatchDecision, ChannelName, ChannelsEpg, EpgList, UpstreamSourceRecord
-from sanic import Sanic
+from oldman_server import OldmanServer
 from sqlalchemy import create_engine, event, select
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
@@ -642,18 +642,18 @@ def make_epg_sqlite_session() -> tuple[Engine, Session]:
     return engine, Session(engine)
 
 
-def make_request(*, args: dict[str, str] | None = None, headers: dict[str, str] | None = None, app: Sanic | None = None):
+def make_request(*, args: dict[str, str] | None = None, headers: dict[str, str] | None = None, app: OldmanServer | None = None):
     """构造 Table 单元测试需要的最小 request 对象。"""
 
     class Args(dict):
-        """模拟 Sanic request.args 的 get 行为。"""
+        """模拟服务器 request.args 的 get 行为。"""
 
         def get(self, key, default=None):
             """读取单个查询参数。"""
             return super().get(key, default)
 
     class Headers(dict):
-        """模拟 Sanic request.headers 的大小写无关读取。"""
+        """模拟服务器 request.headers 的大小写无关读取。"""
 
         def get(self, key, default=None):
             """读取请求头。"""

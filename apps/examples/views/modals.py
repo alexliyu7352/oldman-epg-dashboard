@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from oldman.i18n import LazyTranslation
 from oldman.i18n import gettext_lazy as _
-from oldman.web import NotFound, router
+from oldman.web import router
 from oldman.web.api import (
     CloseModalAction,
     DefaultApiResponse,
@@ -18,10 +18,10 @@ from oldman.web.api import (
     modal_response,
 )
 from oldman.web.auth import login_required
-from oldman.web.request import Request
 from oldman.web.response import api_response
 from oldman.web.security.csrf import add_csrf_token, csrf_protect
 from oldman.web.template import render_fragment, render_template
+from oldman_server import NotFound, Request
 
 from apps.examples.forms import ContainerExampleForm
 from apps.examples.tables import ExampleProjectTable

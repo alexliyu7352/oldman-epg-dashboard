@@ -16,7 +16,7 @@ from oldman.web.components.charts import (
     SQLAlchemyChartView,
     TailwindChartRenderer,
 )
-from oldman.web.request import Request
+from oldman_server import Request
 from sqlalchemy import func, select
 
 from .models import (

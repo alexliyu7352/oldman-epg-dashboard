@@ -62,14 +62,6 @@ def bootstrap_python(local_source: Path | None) -> None:
         "--editable",
         str(local_source),
     )
-    run(
-        "uv",
-        "pip",
-        "install",
-        "--python",
-        str(VENV_PYTHON),
-        "sanic-testing>=24.6",
-    )
 
 
 def bootstrap_frontend(local_source: Path | None) -> None:

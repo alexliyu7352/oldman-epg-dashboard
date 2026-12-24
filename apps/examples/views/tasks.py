@@ -12,12 +12,12 @@ from oldman.conf import settings
 from oldman.db import db_manager
 from oldman.i18n import gettext_lazy as _
 from oldman.providers.redis import redis_client
-from oldman.web import NotFound, router
+from oldman.web import router
 from oldman.web.api import ApiErrorCode, ReplaceHtmlAction, form_error_response, form_response
 from oldman.web.auth import login_required
-from oldman.web.request import Request
 from oldman.web.security.csrf import add_csrf_token, csrf_protect
 from oldman.web.template import render_fragment, render_template
+from oldman_server import NotFound, Request
 from redis.exceptions import RedisError
 from sqlalchemy import select
 from taskiq.exceptions import SendTaskError

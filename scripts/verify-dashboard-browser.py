@@ -512,7 +512,8 @@ class CDPClient:
             entry = params.get("entry", {})
             if entry.get("level") == "error":
                 text = entry.get("text") or "Chrome log error"
-                if "422 (Unprocessable Entity)" not in text and "400 (Bad Request)" not in text:
+                # Matched by status, not reason phrase: the native host says "Unprocessable Content" (RFC 9110), Sanic said "Entity".
+                if "status of 422 (" not in text and "status of 400 (" not in text:
                     if entry.get("url"):
                         text = f"{text} ({entry.get('url')})"
                     self.result.consoleErrors.append(text)

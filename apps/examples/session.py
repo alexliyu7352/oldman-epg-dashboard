@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from oldman.web.request import Request
 from oldman.web.session import SessionData, get_session_data
+from oldman_server import Request
 
 
 class DashboardSessionData(SessionData, kw_only=True):

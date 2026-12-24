@@ -59,7 +59,7 @@ class TaskExampleTests(unittest.IsolatedAsyncioTestCase):
                         patch.object(broker, "result_backend", backend),
                         patch.object(backend, "is_result_ready", wraps=backend.is_result_ready) as readiness,
                     ):
-                        # Sanic's route annotation narrows this to a coroutine;
+                        # The server's route annotation narrows this to a coroutine;
                         # at runtime it preserves the decorated callable.
                         handler = inspect.unwrap(cast(Callable[..., Awaitable[Any]], views.example_task_result))
                         request = SimpleNamespace()

@@ -25,12 +25,11 @@ from oldman.web.components.charts import (
     TailwindChartRenderer,
 )
 from oldman.web.components.selects import SelectProviderView
-from oldman.web.request import Request
-from oldman.web.response import json_response, redirect_response
 from oldman.web.security import WebSecurityPurpose, configured_web_security_key
 from oldman.web.security.csrf import add_csrf_token, csrf_protect
 from oldman.web.template import render_fragment
 from oldman.web.template import render_template as render
+from oldman_server import Request, json, redirect
 from sqlalchemy import case, func, select
 
 from apps.epg_admin import selects as _epg_selects  # noqa: F401
@@ -317,7 +316,7 @@ async def channels_epg_update(request: Request, channel_id: int):
 async def channels_epg_delete(request: Request, channel_id: int):
     """删除 ChannelsEpg。"""
     await services.delete_channel(channel_id)
-    return redirect_response("/channels-epg", status=303)
+    return redirect("/channels-epg", status=303)
 
 
 @router.get("/channel-names", name="channel_names")
@@ -418,7 +417,7 @@ async def channel_names_update(request: Request, channel_name_id: int):
 async def channel_names_delete(request: Request, channel_name_id: int):
     """删除 ChannelName。"""
     await services.delete_channel_name(channel_name_id)
-    return redirect_response("/channel-names", status=303)
+    return redirect("/channel-names", status=303)
 
 
 @router.get("/catalog-channels", name="catalog_channels")
@@ -536,7 +535,7 @@ async def catalog_channels_update(request: Request, catalog_channel_id: int):
 async def catalog_channels_delete(request: Request, catalog_channel_id: int):
     """删除 CatalogChannel。"""
     await services.delete_catalog_channel(catalog_channel_id)
-    return redirect_response("/catalog-channels", status=303)
+    return redirect("/catalog-channels", status=303)
 
 
 @router.get("/catalog-feeds", name="catalog_feeds")
@@ -636,7 +635,7 @@ async def catalog_feeds_update(request: Request, catalog_feed_id: int):
 async def catalog_feeds_delete(request: Request, catalog_feed_id: int):
     """删除 CatalogFeed。"""
     await services.delete_catalog_feed(catalog_feed_id)
-    return redirect_response("/catalog-feeds", status=303)
+    return redirect("/catalog-feeds", status=303)
 
 
 @router.get("/upstream-records", name="upstream_records")
@@ -803,7 +802,7 @@ async def match_decisions_update(request: Request, decision_id: int):
 
         form = MatchDecisionForm.from_request(request, instance=decision, session=session)
         if not await form.validate():
-            return json_response(form.to_api_response().to_dict(), status=200)
+            return json(form.to_api_response().to_dict(), status=200)
 
         await form.save(commit=True, session=session)
 
@@ -992,4 +991,4 @@ async def epg_list_update(request: Request, item_id: int):
 async def epg_list_delete(request: Request, item_id: int):
     """删除 EpgList。"""
     await services.delete_epg_item(item_id)
-    return redirect_response("/epg-list", status=303)
+    return redirect("/epg-list", status=303)

@@ -1,5 +1,5 @@
 {% extends "pages/examples/base.html" %}
-{% from "pages/examples/storage/_asset_form.html" import action_form, asset_form, rollback_form %}
+{% from "pages/examples/storage/_asset_form.html" import action_form %}
 
 {% block example_content %}
 {% if selected_asset %}
@@ -37,8 +37,8 @@
     <section class="om-card" data-example-asset-edit>
       <div class="om-card-header"><h2 class="om-card-title mb-0">{{ _("Replace or preserve files") }}</h2></div>
       <div class="om-card-body">
-        <p class="text-default-500">{{ _("Leave a file input empty to preserve its current logical name. Uploading a replacement cleans the old file only after the database commit succeeds.") }}</p>
-        {{ asset_form(form, "/examples/storage/assets/" ~ selected_asset.id ~ "/update", _("Save asset")) }}
+        <p class="text-default-500">{{ _("Leave a file input empty to preserve its current logical name, or tick Clear to remove the optional preview. Uploading a replacement or clearing cleans the old file only after the database commit succeeds.") }}</p>
+        {{ form.render(action="/examples/storage/assets/" ~ selected_asset.id ~ "/update", form_mode="json", validate=True, submit_label=_("Save asset")) }}
       </div>
     </section>
 
@@ -46,7 +46,7 @@
       <div class="om-card">
         <div class="om-card-header"><h2 class="om-card-title mb-0">{{ _("Rollback cleanup") }}</h2></div>
         <div class="om-card-body" data-example-asset-rollback>
-          {{ rollback_form(rollback_asset_form, "/examples/storage/assets/" ~ selected_asset.id ~ "/rollback") }}
+          {{ rollback_asset_form.render(action="/examples/storage/assets/" ~ selected_asset.id ~ "/rollback", form_mode="json", submit_label=_("Run rollback")) }}
         </div>
       </div>
       <div class="om-card">

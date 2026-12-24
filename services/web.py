@@ -1,4 +1,6 @@
-"""Sanic Web 服务接入:骨架的接线(CSRF → 通知 → 模板与前端包 → 账户页面 → Admin),加上本项目的令牌、示例与业务通知。"""
+"""Web service wiring.
+
+Web 服务接入:骨架的接线(CSRF → 通知 → 模板与前端包 → 账户页面 → Admin),加上本项目的令牌、示例与业务通知。"""
 
 from __future__ import annotations
 
@@ -16,11 +18,11 @@ from oldman.runtime.web import WebApplication
 from oldman.web.auth import has_perm
 from oldman.web.i18n import ensure_frontend_catalogs
 from oldman.web.messages.notifications import init_app as install_notifications
-from oldman.web.routing import WebApp
 from oldman.web.security.csrf import StatelessCSRFManager
 from oldman.web.session import SessionData
 from oldman.web.staticfiles import DEV_MODE_ENV, StaticBundleRegistry, app_bundle_registry, dev_mode_requested, register_project_bundle
-from oldman.web.template import install_template_loaders
+from oldman.web.template import app_template_environment
+from oldman_server import OldmanServer
 
 from apps.accounts.routes import install_account_pages
 from apps.accounts.tokens import install_token_routes
@@ -42,8 +44,8 @@ async def can_manage_roles(request: Any) -> bool:
     return await has_perm(request, VIEW_ROLES)
 
 
-def install_dashboard_templates(app: WebApp) -> StaticBundleRegistry:
-    """Install shared templates, the project's Vite bundle and the template globals the pages use."""
+def install_dashboard_templates(app: OldmanServer) -> StaticBundleRegistry:
+    """Register the project's Vite bundle and add the template globals the pages use to the app's templates."""
     from apps.epg_admin.services import dashboard_notifications
 
     registry = app_bundle_registry(app)
@@ -58,7 +60,7 @@ def install_dashboard_templates(app: WebApp) -> StaticBundleRegistry:
         # 主题自带的图片与字体随前端包发布,模板里按 theme/ 路径引用。
         passthrough_prefixes=("theme/",),
     )
-    environment = install_template_loaders(app.ext.environment, settings.web.template.dir)
+    environment = app_template_environment(app)
     environment.globals.setdefault("_", gettext)
     environment.globals.setdefault("gettext", gettext)
     registry.install_template_globals(environment)
@@ -92,23 +94,12 @@ class WebService(WebApplication):
         os.environ[DEV_MODE_ENV] = "1"
         self.start(*args, **kwargs)
 
-    def get_ext_config(self) -> dict[str, Any]:
-        """返回 Sanic-Ext 配置。"""
-        return {
-            "oas": False,
-            "oas_autodoc": False,
-            "templating_path_to_templates": settings.web.template.dir,
-            "templating_enable_async": True,
-            "logging": False,
-            "cors": True,
-        }
-
     def init(self) -> None:
         """骨架的顺序:CSRF、通知、模板与前端包、账户页面;再装本项目的令牌接口、内置 Admin 与 MCP 端点。"""
         super().init()
         app = self.runtime_app
         if app is None:
-            raise RuntimeError("Sanic app was not initialized")
+            raise RuntimeError("Web app was not initialized")
         StatelessCSRFManager(app)
         notification_routes = install_notifications(app)
         install_dashboard_templates(app)
@@ -119,19 +110,19 @@ class WebService(WebApplication):
         # apps/examples/mcp.py 的工具;web.mcp.enabled 默认关闭,关闭时这一行什么都不做(README「MCP 示例」)。
         install_mcp(app)
 
-    async def before_server_start(self, app: WebApp) -> None:
+    async def before_server_start(self, app: OldmanServer) -> None:
         """Initialize the example HTTP adapter without connecting to its upstream."""
         await super().before_server_start(app)
         await http_client.init_client()
 
-    async def after_server_stop(self, app: WebApp) -> None:
+    async def after_server_stop(self, app: OldmanServer) -> None:
         """Close the HTTP pool and always preserve the framework's own cleanup."""
         try:
             await http_client.close_client()
         finally:
             await super().after_server_stop(app)
 
-    def prepare_server(self, app: WebApp) -> None:
+    def prepare_server(self, app: OldmanServer) -> None:
         """先确认前端产物可用，再交给框架按配置准备监听参数。"""
         registry = app_bundle_registry(app)
         registry.ensure_build_available(APP_MAIN_BUNDLE)

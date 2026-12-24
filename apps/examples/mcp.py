@@ -15,7 +15,7 @@ from typing import Annotated
 from oldman.db import db_manager
 from oldman.mcp import ToolAnnotations, ToolError, mcp
 from oldman.serializers import MsgspecModel
-from oldman.web import Request
+from oldman_server import Request
 from pydantic import Field
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import selectinload

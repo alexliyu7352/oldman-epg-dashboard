@@ -7,8 +7,8 @@ import importlib.util
 import unittest
 from pathlib import Path
 
-from sanic import Sanic
-from sanic.exceptions import SanicException
+from oldman_server import OldmanServer
+from oldman_server.exceptions import OldmanServerException
 
 from oldman.web.components.charts import (
     BaseChartView,
@@ -181,17 +181,17 @@ class DashboardChartIntegrationContractTest(unittest.TestCase):
 
 
 def make_chart_request(*, args: dict[str, list[str]] | None = None, headers: dict[str, str] | None = None):
-    """构造接近 Sanic request 的 Chart 测试请求。"""
+    """构造接近服务器 request 的 Chart 测试请求。"""
 
     class Args(dict):
-        """模拟 Sanic request.args 的多值查询参数。"""
+        """模拟服务器 request.args 的多值查询参数。"""
 
         def get(self, key, default=None):
             """读取单个查询参数。"""
             return super().get(key, default)
 
     class Headers(dict):
-        """模拟 Sanic request.headers 的大小写无关读取。"""
+        """模拟服务器 request.headers 的大小写无关读取。"""
 
         def get(self, key, default=None):
             """读取请求头。"""
@@ -222,14 +222,14 @@ def dashboard_chart_request(*, range_key: str, metric: str, chart_type: str) -> 
 
 
 def load_dashboard_chart_views_module():
-    """在临时 Sanic app 中隔离加载 dashboard chart module。"""
+    """在临时服务器 app 中隔离加载 dashboard chart module。"""
     app_name = "dashboard_chart_contract_test"
     try:
-        Sanic.unregister_app(Sanic.get_app(app_name))
-    except SanicException:
+        OldmanServer.unregister_app(OldmanServer.get_app(app_name))
+    except OldmanServerException:
         pass
 
-    Sanic(app_name)
+    OldmanServer(app_name)
     spec = importlib.util.spec_from_file_location("dashboard_chart_views_contract_test", (EXAMPLE_ROOT / "apps/dashboard/chart_views.py"))
     if spec is None or spec.loader is None:
         raise RuntimeError("Unable to load dashboard chart views module")
@@ -238,7 +238,7 @@ def load_dashboard_chart_views_module():
         spec.loader.exec_module(module)
     finally:
         try:
-            Sanic.unregister_app(Sanic.get_app(app_name))
-        except SanicException:
+            OldmanServer.unregister_app(OldmanServer.get_app(app_name))
+        except OldmanServerException:
             pass
     return module

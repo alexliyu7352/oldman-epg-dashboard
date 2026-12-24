@@ -9,14 +9,21 @@ from oldman.utils.date import naive_utcnow
 from oldman.web.components.forms import (
     AjaxAutocompleteField,
     AjaxSelectField,
+    BooleanField,
+    DateField,
+    DateTimeLocalField,
     DateTimePickerWidget,
+    DecimalField,
     FieldLayout,
+    IntegerField,
+    SelectField,
+    StringField,
     TailwindModelForm,
     TailwindTableFilterForm,
+    TextAreaField,
 )
+from oldman.web.components.forms.validators import DataRequired, Length, NumberRange, Optional
 from oldman.web.components.selects import SelectChoice
-from wtforms import BooleanField, DateField, DateTimeLocalField, DecimalField, IntegerField, SelectField, StringField, TextAreaField
-from wtforms.validators import DataRequired, Length, NumberRange, Optional
 
 from apps.epg_admin.models import CatalogChannel, CatalogFeed, CatalogMatchDecision, ChannelName, ChannelsEpg, EpgList
 

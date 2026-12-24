@@ -23,7 +23,7 @@ class SettingsTest(unittest.TestCase):
     """Verify the default settings used by the application skeleton."""
 
     def test_application_name_defaults_to_oldman(self) -> None:
-        """The app name should match the package and Sanic application name."""
+        """The app name should match the package and server application name."""
         self.assertEqual(settings.core.app_name, "oldman")
 
     def test_template_directory_defaults_to_templates(self) -> None:

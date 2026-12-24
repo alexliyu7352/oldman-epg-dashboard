@@ -5,14 +5,14 @@ from __future__ import annotations
 from markupsafe import escape
 from oldman.db import db_manager
 from oldman.i18n import gettext_lazy as _
-from oldman.web import BadRequest, router
+from oldman.web import router
 from oldman.web.api import ApiErrorCode, DefaultApiResponse, FeedbackAction, FeedbackMode, ReplaceHtmlAction
 from oldman.web.auth import login_required
 from oldman.web.messages import MessageFormat, MessageLevel, add_message, error, info, success, warning
-from oldman.web.request import Request
-from oldman.web.response import api_response, redirect_response
+from oldman.web.response import api_response
 from oldman.web.security.csrf import add_csrf_token, csrf_protect
 from oldman.web.template import render_fragment, render_template
+from oldman_server import BadRequest, Request, redirect
 from sqlalchemy import select
 
 from apps.examples.models import ExampleProject
@@ -59,7 +59,7 @@ async def example_message_single(request: Request):
     except (TypeError, ValueError) as exc:
         raise BadRequest("level must be success, info, warning, or error") from exc
     add_message(request, level, content.strip())
-    return redirect_response("/examples/messages/page", status=303)
+    return redirect("/examples/messages/page", status=303)
 
 
 @router.post("/examples/messages/page/multiple", name="example_message_multiple")
@@ -71,7 +71,7 @@ async def example_message_multiple(request: Request):
     info(request, str(_("The background import is still running.")))
     warning(request, str(_("Two optional records were skipped.")))
     error(request, str(_("One required record could not be imported.")))
-    return redirect_response("/examples/messages/page", status=303)
+    return redirect("/examples/messages/page", status=303)
 
 
 @router.post("/examples/messages/page/trusted-html", name="example_message_trusted_html")
@@ -89,7 +89,7 @@ async def example_message_trusted_html(request: Request):
         content,
         format=MessageFormat.HTML,
     )
-    return redirect_response("/examples/messages/page", status=303)
+    return redirect("/examples/messages/page", status=303)
 
 
 @router.get("/examples/messages/feedback/default", name="example_feedback_default")
