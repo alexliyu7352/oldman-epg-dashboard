@@ -72,7 +72,10 @@ export default defineConfig(({ command }) => ({
   test: {
     environment: "jsdom",
     fileParallelism: false,
-    include: ["src/**/*.test.ts"]
+    include: ["src/**/*.test.ts"],
+    // The published package's modules import each other without file extensions, for a bundler.
+    // Vitest hands node_modules to Node, which needs the extensions, unless told to process them.
+    server: { deps: { inline: ["oldman-web"] } }
   }
 }));
 
