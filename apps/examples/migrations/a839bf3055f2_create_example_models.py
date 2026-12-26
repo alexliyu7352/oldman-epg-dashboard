@@ -100,7 +100,7 @@ def upgrade() -> None:
     sa.Column('updated_at', sa.DateTime(), server_default=sa.text('(CURRENT_TIMESTAMP)'), nullable=False),
     sa.CheckConstraint('budget >= 0', name='ck_example_project_budget'),
     sa.CheckConstraint('progress >= 0 AND progress <= 100', name='ck_example_project_progress'),
-    sa.ForeignKeyConstraint(['team_id'], ['example_team.id'], ondelete='CASCADE'),
+    sa.ForeignKeyConstraint(['team_id'], ['example_team.id'], ondelete='CASCADE', name=op.f("fk_example_project_team_id")),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('slug', name='uq_example_project_slug'),
     info={'oldman_app_label': 'examples', 'oldman_managed': True}
@@ -122,7 +122,7 @@ def upgrade() -> None:
     sa.CheckConstraint('download_mbps >= 0', name='ck_example_metric_download'),
     sa.CheckConstraint('memory_percent >= 0 AND memory_percent <= 100', name='ck_example_metric_memory'),
     sa.CheckConstraint('upload_mbps >= 0', name='ck_example_metric_upload'),
-    sa.ForeignKeyConstraint(['server_id'], ['example_server.id'], ondelete='CASCADE'),
+    sa.ForeignKeyConstraint(['server_id'], ['example_server.id'], ondelete='CASCADE', name=op.f("fk_example_server_metric_server_id")),
     sa.PrimaryKeyConstraint('id'),
     info={'oldman_app_label': 'examples', 'oldman_managed': True}
     )
@@ -137,7 +137,7 @@ def upgrade() -> None:
     sa.Column('status', sa.String(length=32), nullable=False),
     sa.Column('created_at', sa.DateTime(), server_default=sa.text('(CURRENT_TIMESTAMP)'), nullable=False),
     sa.Column('updated_at', sa.DateTime(), server_default=sa.text('(CURRENT_TIMESTAMP)'), nullable=False),
-    sa.ForeignKeyConstraint(['logo_id'], ['example_logo.id'], ondelete='SET NULL'),
+    sa.ForeignKeyConstraint(['logo_id'], ['example_logo.id'], ondelete='SET NULL', name=op.f("fk_example_stream_profile_logo_id")),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('name', name='uq_example_stream_profile_name'),
     info={'oldman_app_label': 'examples', 'oldman_managed': True}
@@ -155,7 +155,7 @@ def upgrade() -> None:
     sa.Column('description', sa.Text(), nullable=True),
     sa.Column('created_at', sa.DateTime(), server_default=sa.text('(CURRENT_TIMESTAMP)'), nullable=False),
     sa.Column('updated_at', sa.DateTime(), server_default=sa.text('(CURRENT_TIMESTAMP)'), nullable=False),
-    sa.ForeignKeyConstraint(['project_id'], ['example_project.id'], ondelete='SET NULL'),
+    sa.ForeignKeyConstraint(['project_id'], ['example_project.id'], ondelete='SET NULL', name=op.f("fk_example_asset_project_id")),
     sa.PrimaryKeyConstraint('id'),
     info={'oldman_app_label': 'examples', 'oldman_managed': True}
     )
@@ -166,8 +166,8 @@ def upgrade() -> None:
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('project_id', sa.Integer(), nullable=False),
     sa.Column('tag_id', sa.Integer(), nullable=False),
-    sa.ForeignKeyConstraint(['project_id'], ['example_project.id'], ondelete='CASCADE'),
-    sa.ForeignKeyConstraint(['tag_id'], ['example_tag.id'], ondelete='CASCADE'),
+    sa.ForeignKeyConstraint(['project_id'], ['example_project.id'], ondelete='CASCADE', name=op.f("fk_example_project_tag_project_id")),
+    sa.ForeignKeyConstraint(['tag_id'], ['example_tag.id'], ondelete='CASCADE', name=op.f("fk_example_project_tag_tag_id")),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('project_id', 'tag_id', name='uq_example_project_tag_pair'),
     info={'oldman_app_label': 'examples', 'oldman_managed': True}
@@ -190,7 +190,7 @@ def upgrade() -> None:
     sa.Column('updated_at', sa.DateTime(), server_default=sa.text('(CURRENT_TIMESTAMP)'), nullable=False),
     sa.CheckConstraint('estimated_hours IS NULL OR estimated_hours >= 0', name='ck_example_task_estimated_hours'),
     sa.CheckConstraint('position >= 0', name='ck_example_task_position'),
-    sa.ForeignKeyConstraint(['project_id'], ['example_project.id'], ondelete='CASCADE'),
+    sa.ForeignKeyConstraint(['project_id'], ['example_project.id'], ondelete='CASCADE', name=op.f("fk_example_task_project_id")),
     sa.PrimaryKeyConstraint('id'),
     info={'oldman_app_label': 'examples', 'oldman_managed': True}
     )

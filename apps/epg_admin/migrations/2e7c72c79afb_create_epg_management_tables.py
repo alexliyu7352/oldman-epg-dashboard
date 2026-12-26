@@ -98,7 +98,7 @@ def upgrade() -> None:
         sa.Column("evidence_json", sa.Text(), nullable=True),
         sa.Column("created_at", sa.DateTime(), nullable=False),
         sa.Column("updated_at", sa.DateTime(), nullable=False),
-        sa.ForeignKeyConstraint(["catalog_channel_id"], ["catalog_channel.id"], ondelete="CASCADE"),
+        sa.ForeignKeyConstraint(["catalog_channel_id"], ["catalog_channel.id"], ondelete="CASCADE", name=op.f("fk_catalog_feed_catalog_channel_id")),
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("catalog_channel_id", "feed_suffix", name="uq_catalog_feed_channel_suffix"),
         sa.UniqueConstraint("tvg_id", name="uq_catalog_feed_tvg_id"),
@@ -131,6 +131,7 @@ def upgrade() -> None:
         sa.ForeignKeyConstraint(
             ["epg_id"],
             ["epg_channelsepg.id"],
+            name=op.f("fk_epg_channelname_epg_id"),
         ),
         sa.PrimaryKeyConstraint("id"),
         info={"oldman_app_label": "epg_admin", "oldman_managed": True},
@@ -155,6 +156,7 @@ def upgrade() -> None:
         sa.ForeignKeyConstraint(
             ["channel_id"],
             ["epg_channelsepg.id"],
+            name=op.f("fk_epg_epglist_channel_id"),
         ),
         sa.PrimaryKeyConstraint("id"),
         info={"oldman_app_label": "epg_admin", "oldman_managed": True},
@@ -187,7 +189,7 @@ def upgrade() -> None:
         sa.Column("quality_score", sa.SmallInteger(), nullable=False),
         sa.Column("created_at", sa.DateTime(), nullable=False),
         sa.Column("updated_at", sa.DateTime(), nullable=False),
-        sa.ForeignKeyConstraint(["catalog_feed_id"], ["catalog_feed.id"], ondelete="CASCADE"),
+        sa.ForeignKeyConstraint(["catalog_feed_id"], ["catalog_feed.id"], ondelete="CASCADE", name=op.f("fk_catalog_logo_asset_catalog_feed_id")),
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("catalog_feed_id", name="uq_catalog_logo_asset_feed"),
         info={"oldman_app_label": "epg_admin", "oldman_managed": True},
@@ -216,7 +218,9 @@ def upgrade() -> None:
         sa.Column("disappeared_at", sa.DateTime(), nullable=True),
         sa.Column("created_at", sa.DateTime(), nullable=False),
         sa.Column("updated_at", sa.DateTime(), nullable=False),
-        sa.ForeignKeyConstraint(["catalog_feed_id"], ["catalog_feed.id"], ondelete="SET NULL"),
+        sa.ForeignKeyConstraint(
+            ["catalog_feed_id"], ["catalog_feed.id"], ondelete="SET NULL", name=op.f("fk_upstream_source_record_catalog_feed_id")
+        ),
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("source_code", "source_record_key", name="uq_upstream_source_record_source_key"),
         info={"oldman_app_label": "epg_admin", "oldman_managed": True},
@@ -239,9 +243,15 @@ def upgrade() -> None:
         sa.Column("evidence_json", sa.Text(), nullable=True),
         sa.Column("decided_by", sa.String(length=64), nullable=False),
         sa.Column("created_at", sa.DateTime(), nullable=False),
-        sa.ForeignKeyConstraint(["catalog_channel_id"], ["catalog_channel.id"], ondelete="SET NULL"),
-        sa.ForeignKeyConstraint(["catalog_feed_id"], ["catalog_feed.id"], ondelete="SET NULL"),
-        sa.ForeignKeyConstraint(["source_record_id"], ["upstream_source_record.id"], ondelete="SET NULL"),
+        sa.ForeignKeyConstraint(
+            ["catalog_channel_id"], ["catalog_channel.id"], ondelete="SET NULL", name=op.f("fk_catalog_match_decision_catalog_channel_id")
+        ),
+        sa.ForeignKeyConstraint(
+            ["catalog_feed_id"], ["catalog_feed.id"], ondelete="SET NULL", name=op.f("fk_catalog_match_decision_catalog_feed_id")
+        ),
+        sa.ForeignKeyConstraint(
+            ["source_record_id"], ["upstream_source_record.id"], ondelete="SET NULL", name=op.f("fk_catalog_match_decision_source_record_id")
+        ),
         sa.PrimaryKeyConstraint("id"),
         info={"oldman_app_label": "epg_admin", "oldman_managed": True},
     )
