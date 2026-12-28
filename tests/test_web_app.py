@@ -485,8 +485,8 @@ class WebAppTest(unittest.TestCase):
         template = app_template_environment(self.app).get_template(
             "oldman/auth/partials/password_form.html"
         )
-        form = UserPasswordForm(request=SimpleNamespace(app=self.app), csrf_token="csrf-token")
         user = SimpleNamespace(id=7, username="session-admin", email="admin@example.com")
+        form = UserPasswordForm(request=SimpleNamespace(app=self.app), csrf_token="csrf-token", user=user)
 
         import asyncio
 
@@ -681,7 +681,7 @@ class WebAppTest(unittest.TestCase):
     def test_form_accept_helpers_distinguish_json_and_html_modes(self) -> None:
         """业务表单响应应该能按 Accept 区分 JSON 与 HTML 片段模式。"""
         json_request = SimpleNamespace(headers={"accept": "application/json"})
-        html_request = SimpleNamespace(headers={"accept": "text/html"})
+        html_request = SimpleNamespace(headers={"accept": "text/html", "x-requested-with": "XMLHttpRequest"})
 
         self.assertTrue(accepts_json_form_response(json_request))
         self.assertFalse(accepts_json_form_response(html_request))
@@ -712,7 +712,7 @@ class WebAppTest(unittest.TestCase):
 
     def test_html_form_error_response_returns_form_fragment(self) -> None:
         """HTML 表单错误模式应该返回局部表单片段，供前端替换目标容器。"""
-        request = SimpleNamespace(headers={"accept": "text/html"})
+        request = SimpleNamespace(headers={"accept": "text/html", "x-requested-with": "XMLHttpRequest"})
         form = ChannelsEpgForm(csrf_token="csrf-token")
         form.add_error("name", "Name is required")
 

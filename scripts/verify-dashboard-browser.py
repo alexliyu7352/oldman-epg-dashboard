@@ -3935,8 +3935,7 @@ def assert_user_session_interactions(client: CDPClient, base_url: str, result: V
   if (visibleFooters.length !== 1) {{
     failures.push("user session password modal has duplicate visible footers");
   }}
-  if (password?.getAttribute("minlength") !== "8") failures.push("user session password minlength missing");
-  if (!password?.getAttribute("pattern")) failures.push("user session password pattern missing");
+  if (!password?.required) failures.push("user session password is not required");
   if (failures.length) return {{ failures, modalPath }};
 
   const actionPath = new URL(form.getAttribute("action") || "", location.href).pathname;
@@ -3956,9 +3955,12 @@ def assert_user_session_interactions(client: CDPClient, base_url: str, result: V
   password.dispatchEvent(new Event("input", {{ bubbles: true }}));
   confirm.dispatchEvent(new Event("input", {{ bubbles: true }}));
   form.requestSubmit();
-  await sleep(350);
-  if (!form.classList.contains("was-validated")) failures.push("user session weak password did not mark form validated");
-  if (postCount() > weakBefore) failures.push("user session weak password submitted ajax request");
+  for (let index = 0; index < 50 && !form.querySelector("[data-om-error-for='password']:not([hidden])"); index += 1) {{
+    await sleep(100);
+  }}
+  const weakError = form.querySelector("[data-om-error-for='password']:not([hidden])");
+  if (!weakError?.textContent.includes("8-128 characters")) failures.push("user session weak password did not show the server's field error");
+  if (postCount() !== weakBefore + 1) failures.push("user session weak password was not sent exactly once");
   if (!visible(modal)) failures.push("user session password modal closed after weak password");
   if (failures.length) return {{ failures, modalPath, actionPath }};
 
@@ -4307,8 +4309,7 @@ def perform_user_password_gate(client: CDPClient, before: dict[str, Any]) -> dic
   if (!password || !confirm) failures.push("user password form missing fields");
   const visibleFooters = Array.from(modal?.querySelectorAll(".om-modal-footer, .modal-footer") || []).filter(visible);
   if (visibleFooters.length !== 1) failures.push("user password modal has duplicate visible footers");
-  if (password?.getAttribute("minlength") !== "8") failures.push("user password minlength missing");
-  if (!password?.getAttribute("pattern")) failures.push("user password pattern missing");
+  if (!password?.required) failures.push("user password is not required");
   if (failures.length) return { failures, modalPath };
 
   const actionPath = new URL(form.getAttribute("action") || "", location.href).pathname;
@@ -4325,9 +4326,12 @@ def perform_user_password_gate(client: CDPClient, before: dict[str, Any]) -> dic
   password.dispatchEvent(new Event("input", { bubbles: true }));
   confirm.dispatchEvent(new Event("input", { bubbles: true }));
   form.requestSubmit();
-  await sleep(350);
-  if (!form.classList.contains("was-validated")) failures.push("user weak password did not mark form validated");
-  if (weakRequestCount() > weakBefore) failures.push("user weak password submitted ajax request");
+  for (let index = 0; index < 50 && !form.querySelector("[data-om-error-for='password']:not([hidden])"); index += 1) {
+    await sleep(100);
+  }
+  const weakError = form.querySelector("[data-om-error-for='password']:not([hidden])");
+  if (!weakError?.textContent.includes("8-128 characters")) failures.push("user weak password did not show the server's field error");
+  if (weakRequestCount() !== weakBefore + 1) failures.push("user weak password was not sent exactly once");
   if (!visible(modal)) failures.push("user password modal closed after weak password");
   if (failures.length) return { failures, modalPath, actionPath };
 
