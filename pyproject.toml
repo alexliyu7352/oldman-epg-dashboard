@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "EPG dashboard consumer application for the Oldman framework."
 requires-python = ">=3.12, <3.14"
 dependencies = [
-    "oldman>=0.11.0,<0.12.0",
+    "oldman>=0.12.0,<0.13.0",
 ]
 
 [tool.uv]

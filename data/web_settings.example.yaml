@@ -36,7 +36,6 @@ web:
   security:
     secret_key:
     csrf:
-      ttl: 3600
       check_referer: true
       check_url: false
     fingerprint:
