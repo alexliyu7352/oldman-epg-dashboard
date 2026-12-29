@@ -924,7 +924,10 @@ def create_test_app() -> OldmanServer:
     except OldmanServerException:
         pass
 
-    return WebService(settings.core.app_name).create_app()
+    app = WebService(settings.core.app_name).create_app()
+    # 应用真的会启动；任务队列在本机的 NATS 上，测试不连它。导入任务要求它是启用的，所以建好应用才关。
+    settings.taskiq.enabled = False
+    return app
 
 
 if __name__ == "__main__":

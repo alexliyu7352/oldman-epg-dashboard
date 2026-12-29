@@ -39,6 +39,9 @@ def main() -> int:
         payload["database"]["url"] = f"sqlite+aiosqlite:///{state_root / 'epg-tests.db'}"
         payload["web"]["auth"] = demo_auth_settings()
         use_owned_redis(payload, redis_url)
+        # The example settings point NATS at 127.0.0.1:4222, the developer's own; the NATS example starts one for itself.
+        # Taskiq stays on, as importing the example tasks needs it; the test app does not start it.
+        payload["nats_bus"]["enabled"] = False
         yaml = YAML()
         with settings_file.open("w", encoding="utf-8") as file:
             yaml.dump(payload, file)

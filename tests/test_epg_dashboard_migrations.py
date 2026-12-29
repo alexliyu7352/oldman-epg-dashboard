@@ -41,6 +41,8 @@ def copy_epg_dashboard(destination: Path, *, redis_url: str) -> Path:
     for config_path in sorted((project / "data").glob("*_settings.yaml")):
         payload = YAML(typ="safe", pure=True).load(config_path.read_text(encoding="utf-8"))
         use_owned_redis(payload, redis_url)
+        for name in {"taskiq", "nats_bus"} & payload.keys():
+            payload[name]["enabled"] = False  # the example settings point at NATS on 127.0.0.1:4222, the developer's own
         if config_path.name == "web_settings.yaml":
             payload["i18n"]["use_i18n"] = False
         with config_path.open("w", encoding="utf-8") as file:

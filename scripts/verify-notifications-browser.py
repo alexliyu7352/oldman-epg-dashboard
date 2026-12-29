@@ -166,8 +166,10 @@ pageReady: document.body.dataset.omExamplesReady
     unexpected_errors = [
         error
         for error in client.console_errors
-        if "can’t establish a connection" not in error
-        or not error.endswith("/user-events.")
+        if ("can’t establish a connection" not in error or not error.endswith("/user-events."))
+        # Pages are left while they still load, and Firefox cuts those requests off. The framework does not
+        # tell such a request from a failed one yet and logs "Request aborted"; drop that line once it does.
+        and not error.endswith((" Error: Request aborted", "/user-events was interrupted while the page was loading."))
     ]
     if unexpected_errors:
         raise BrowserVerificationError(

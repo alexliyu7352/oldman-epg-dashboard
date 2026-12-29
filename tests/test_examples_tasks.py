@@ -19,6 +19,7 @@ from sqlalchemy import insert
 
 from apps.examples import tasks
 from apps.examples.models import ExampleProject, ExampleTask, ExampleTeam
+from config.settings import settings
 from oldman.conf.schemas import DatabaseConfig, DefaultSettings, RedisConfig
 from oldman.db import DatabaseManager
 from oldman.providers.redis import RedisClientRegistry
@@ -53,6 +54,7 @@ class TaskExampleTests(unittest.IsolatedAsyncioTestCase):
                 render = AsyncMock(side_effect=lambda request, **context: context)
                 try:
                     with (
+                        patch.object(settings.taskiq, "enabled", True),  # create_test_app() turned the queue off
                         patch.object(views, "_client", AsyncMock(return_value=client)),
                         patch.object(views, "_owner_prefix", return_value="owner"),
                         patch.object(views, "_result", render),
