@@ -1,6 +1,7 @@
 """Web application factory tests."""
 
 import asyncio
+import inspect
 import json
 import tempfile
 import unittest
@@ -649,8 +650,8 @@ class WebAppTest(unittest.TestCase):
         from apps.epg_admin import views as epg_views
 
         with patch.object(epg_views, "find_notification_item", new=AsyncMock(return_value=None)):
-            handler = cast(Any, epg_views.notification_detail_modal)
-            response = asyncio.run(handler.__wrapped__(SimpleNamespace(), "decision:missing"))
+            handler = inspect.unwrap(cast(Any, epg_views.notification_detail_modal))
+            response = asyncio.run(handler(SimpleNamespace(), "decision:missing"))
 
         payload = json.loads(response_body(response))
         self.assertEqual(response.status, 200)
